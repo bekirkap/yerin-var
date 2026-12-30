@@ -1,0 +1,72 @@
+/* Uzun metin sayfaları: Hakkında, Yöntem ve kaynaklar, Gizlilik, Erişilebilirlik.
+   Bu sayfalarda rüzgâr ve hareket yoktur. Bant, kart ve açılır not bolumler.css içinde. */
+
+.metin { max-width: 44rem; }
+.metin h2 { margin-top: 2.5rem; }
+.metin h3 { margin-top: 1.75rem; }
+.metin > :first-child { margin-top: 0; }
+.metin p, .metin li { max-width: none; }
+.metin ul, .metin ol { margin: 0 0 1rem; padding-left: 1.4rem; display: grid; gap: 0.4rem; }
+.metin li::marker { color: var(--cinar); font-weight: 700; }
+.metin .uyari { margin-bottom: 1.5rem; }
+
+/* Uyarı kutusu formlar.css içinde de var; bu sayfalar o dosyayı yüklemediği için burada da tanımlı. */
+.uyari {
+  max-width: none;
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--kum);
+  border-left: 4px solid var(--kil);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Sade liste: madde imi olmadan */
+.metin .sade-liste { list-style: none; padding: 0; }
+
+/* Özet kutusu: sayfanın başındaki birkaç madde */
+.ozet {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+  background: var(--beyaz);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+}
+.ozet h2 { margin: 0 0 0.75rem; font-size: 1.375rem; }
+.ozet ol, .ozet ul { margin: 0; }
+
+/* Yöntem sayfası: içindekiler ve atıf yapılan bölümler */
+html { scroll-behavior: auto; } /* atıftan gelen, uzun sayfada kaymadan doğru başlığa iner */
+.icindekiler a { display: inline-block; padding: 0.3rem 0; }
+.yontem-bolum { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--cizgi); scroll-margin-top: 0.5rem; }
+.metin .yontem-bolum h2 { margin-top: 0; }
+.yontem-bolum:target h2 { text-decoration: underline; text-decoration-color: var(--golge); text-decoration-thickness: 0.18em; text-underline-offset: 0.2em; }
+.formul { padding: 1rem 1.25rem; background: var(--kum); border-radius: var(--kose); }
+.tablo { overflow-x: auto; margin-bottom: 1rem; }
+.tablo table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 1rem; line-height: 1.4; }
+.tablo th, .tablo td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--cizgi); text-align: left; vertical-align: top; }
+
+/* Açılır bölümler */
+.bolumler { margin-top: 2.5rem; border-bottom: 1px solid var(--cizgi); }
+.bolumler .aciklama summary { font-size: 1.125rem; text-decoration: none; justify-content: space-between; }
+.bolumler .aciklama p, .bolumler .aciklama li { font-size: 1rem; }
+.bolumler .aciklama[open] { padding-bottom: 1rem; }
+.bolumler .aciklama h3 { font-size: 1.0625rem; margin: 1.25rem 0 0.4rem; }
+
+/* Doldurulacak yer: hukuki inceleme ya da ekip kararı bekleyen cümle */
+.bekliyor {
+  padding: 0.1rem 0.4rem;
+  background: var(--kum);
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.kaynak-listesi a { overflow-wrap: anywhere; }
+
+@media (min-width: 56rem) {
+  .ozet { padding: 1.75rem 1.75rem 1.75rem 2rem; }
+}
+@media (min-width: 40rem) {
+  .icindekiler ol { columns: 2; display: block; }
+}

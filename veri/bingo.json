@@ -1,0 +1,16 @@
+{
+  "aciklama": "Mola bingosunun dokuz kutusu, soldan sağa ve yukarıdan aşağıya. Beşinci kutu ortadadır. Metinler kısa tutulmalı (kutuya sığması için en çok ~35 karakter).",
+  "baslik": "Mola bingosu",
+  "altBaslik": "Yaptığını işaretle. Bir sıra dolunca bingo.",
+  "kutular": [
+    "Bir bankta on dakika otur",
+    "Bir ağacın altında dur, yukarı bak",
+    "Beş dakika telefona bakma",
+    "En yakın parka yürüyerek git",
+    "Dur. Otur. Nefes al.",
+    "Parktaki ağaçları say",
+    "Birini parka götür",
+    "Çimene otur",
+    "Bir kuş sesi dinle"
+  ]
+}

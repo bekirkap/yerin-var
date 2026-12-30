@@ -1,0 +1,205 @@
+/* Yerleşim: üst bölüm ve menü, sayfa gövdesi, alt bölüm.
+   Önce telefon; geniş ekran kuralları en altta. */
+
+/* --- Üst bölüm --- */
+
+/* Üst bölüm koyu çınar yeşili (12 Aralık 2026). Yazı ve çizgiler krem.
+   Ana eylem kil düğmesi (dugme--kil) olduğu gibi kalır. */
+.ust {
+  background: var(--cinar);
+  border-bottom: 1px solid var(--cinar-koyu);
+}
+.ust :focus-visible { outline-color: var(--krem); }
+.ust .menu__eylem.dugme--cerceve { color: var(--krem); border-color: var(--krem); }
+.ust .menu__eylem.dugme--cerceve:hover { background: var(--krem); color: var(--cinar); }
+/* Header'daki ana eylem (12 Aralık 2026): kil yerine krem dolgu, çınar yazı.
+   Koyu çınar zeminde kil düğmenin sınırı seçilmiyordu (1,9:1); krem 8,8:1. */
+.ust .menu__eylem.dugme--kil { background: var(--krem); color: var(--cinar); border-color: var(--krem); }
+.ust .menu__eylem.dugme--kil:hover { background: var(--kum); border-color: var(--kum); }
+
+.ust__ic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  padding-block: 0.6rem;
+}
+
+.marka {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--dokunma);
+  color: var(--krem);
+  text-decoration: none;
+}
+.marka__logo { display: block; flex: none; }
+.marka__ad {
+  font-family: var(--baslik);
+  font-weight: 700;
+  font-size: 1.3125rem;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+
+/* Menü düğmesi: yalnızca telefonda ve betik çalışıyorsa */
+.menu-dugme {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: var(--dokunma);
+  padding: 0.45rem 1rem;
+  background: transparent;
+  color: var(--krem);
+  border: 2px solid var(--krem);
+  border-radius: 999px;
+  font: 700 1rem/1.2 var(--govde);
+  cursor: pointer;
+}
+.menu-dugme:focus-visible { border-radius: 999px; }
+.menu-dugme svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.menu-dugme[aria-expanded='true'] { background: var(--krem); color: var(--cinar); }
+.js .menu-dugme { display: inline-flex; }
+
+/* Menü: betik yoksa hep açık; betik varsa telefonda düğmeyle açılır */
+.menu {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-block: 0.5rem 0.75rem;
+}
+.js .menu { display: none; }
+.js .menu.menu--acik { display: flex; }
+
+.menu__liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.menu__liste a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid rgb(247 243 234 / 0.25); /* krem, saydam */
+  color: var(--krem);
+  font-weight: 500;
+  text-decoration: none;
+}
+.menu__liste a:hover { color: var(--krem); text-decoration: underline; text-underline-offset: 0.3em; }
+.menu__liste a[aria-current='page'] { color: var(--krem); font-weight: 700; }
+
+.menu__eylem { align-self: flex-start; margin-top: 0.25rem; }
+
+/* --- Sayfa gövdesi --- */
+
+.sayfa { padding-block: 2.5rem 4rem; }
+
+.sayfa--orta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.buyuk-baslik {
+  font-weight: 700;
+  font-size: clamp(2.5rem, 1.6rem + 5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.bolum { margin-top: 3rem; }
+.bolum > h2 { margin-bottom: 1rem; }
+
+/* --- Alt bölüm --- */
+
+.alt {
+  background: var(--cinar);
+  color: var(--beyaz);
+  padding-block: 2.5rem 2rem;
+}
+.alt a { color: var(--beyaz); }
+.alt :focus-visible { outline-color: var(--beyaz); }
+
+.alt__ic { display: grid; gap: 1.75rem; }
+
+.alt__ad {
+  font-family: var(--baslik);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+}
+.alt__aciklama { margin: 0 0 0.75rem; max-width: 26rem; }
+.alt__etiket { margin: 0; font-weight: 700; }
+
+.alt__menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.alt__menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dokunma);
+}
+.alt__menu a[aria-current='page'] { font-weight: 700; text-decoration-thickness: 0.14em; }
+
+.alt__not {
+  margin: 0;
+  max-width: none;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  font-size: 0.9375rem;
+}
+.alt__not a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dokunma);
+  margin-left: 0.25rem;
+}
+
+/* --- Geniş ekran --- */
+
+@media (min-width: 56rem) {
+  .ust__ic { flex-wrap: nowrap; padding-block: 0.85rem; }
+
+  .js .menu-dugme { display: none; }
+
+  .menu,
+  .js .menu {
+    flex-basis: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 0;
+  }
+  .menu__liste { flex-direction: row; gap: 1.5rem; }
+  .menu__liste a {
+    min-height: var(--dokunma);
+    padding: 0;
+    border-bottom: 0;
+    white-space: nowrap;
+  }
+  .menu__eylem { align-self: center; margin-top: 0; white-space: nowrap; }
+
+  .sayfa { padding-block: 4rem 6rem; }
+
+  .alt { padding-block: 3.5rem 2.5rem; }
+  .alt__ic { grid-template-columns: 1fr auto; column-gap: 4rem; }
+  .alt__menu ul { display: grid; grid-template-columns: repeat(2, auto); column-gap: 2.5rem; }
+  .alt__not { grid-column: 1 / -1; }
+}

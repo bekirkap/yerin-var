@@ -1,0 +1,126 @@
+/* Formlar: kısa anket, hikâye formu ve "yaşanan" katmanının çubukları.
+   Formlarda rüzgâr ve hareket yoktur. */
+
+/* --- Ortak form parçaları --- */
+
+.uyari {
+  max-width: none;
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--kum);
+  border-left: 4px solid var(--kil);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.bant--kum .uyari { background: var(--beyaz); }
+
+.form-hata {
+  margin: 0.5rem 0;
+  color: var(--kil-koyu);
+  font-weight: 700;
+}
+.form-hata[hidden] { display: none; }
+
+/* --- Kısa anket --- */
+
+.anket__soru { border: 0; margin: 0 0 1.1rem; padding: 0; min-width: 0; }
+.anket__soru legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
+.anket .dugmeler { margin-top: 0.5rem; }
+
+/* --- Yaşanan: ziyaretçi yanıtları --- */
+
+.yasanan__sorular { display: grid; gap: 0.75rem; }
+.yasanan__soru h3 { font-size: 1.125rem; margin-bottom: 0.75rem; }
+
+.cubuklar { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.cubuk {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+}
+.cubuk__iz { height: 0.8rem; background: var(--kum); border-radius: 999px; overflow: hidden; }
+.cubuk__dolu { display: block; height: 100%; background: var(--cinar); border-radius: 999px; }
+.cubuk__deger { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* --- Hikâye formu --- */
+
+.form { max-width: 40rem; display: grid; gap: 1.5rem; }
+.form__alan { display: grid; gap: 0.4rem; border: 0; margin: 0; padding: 0; min-width: 0; }
+.form__alan > label,
+.form__alan > legend { font-weight: 700; padding: 0; }
+.form__alan > label.secenek { font-weight: 400; }
+.form__ipucu { margin: 0; font-size: 0.9375rem; opacity: 0.85; }
+
+.form select,
+.form textarea {
+  width: 100%;
+  min-height: var(--dokunma);
+  padding: 0.6rem 0.8rem;
+  background: var(--beyaz);
+  color: var(--murekkep);
+  border: 2px solid var(--cinar);
+  border-radius: 10px;
+  font: inherit;
+}
+.form textarea { min-height: 11rem; resize: vertical; line-height: 1.5; }
+.form select:focus-visible,
+.form textarea:focus-visible { outline: 3px solid var(--cinar); outline-offset: 2px; }
+
+.dosya { width: 100%; font: inherit; }
+.dosya::file-selector-button {
+  min-height: var(--dokunma);
+  margin-right: 0.8rem;
+  padding: 0.45rem 1.1rem;
+  background: transparent;
+  color: var(--cinar);
+  border: 2px solid var(--cinar);
+  border-radius: 999px;
+  font: 700 1rem/1.2 var(--govde);
+  cursor: pointer;
+}
+.dosya:focus-visible { outline: 3px solid var(--cinar); outline-offset: 2px; }
+.foto-onizleme { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.foto-onizleme[hidden] { display: none; }
+.foto-onizleme img { max-width: min(100%, 16rem); max-height: 14rem; border-radius: 10px; }
+.onizleme { margin-bottom: 1.5rem; }
+.onizleme .hikaye { border-bottom: 1px solid var(--cizgi); }
+
+.form__sayac { justify-self: end; margin: 0; font-size: 0.875rem; font-variant-numeric: tabular-nums; opacity: 0.85; }
+
+/* Seçenek satırı: büyük dokunma alanı, yanında yazı */
+.secenek {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: var(--dokunma);
+  padding: 0.55rem 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+.secenek input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--cinar);
+}
+
+.tesekkur__kod {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--kum);
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+@media (min-width: 56rem) {
+  .yasanan__sorular { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .yasanan__soru.kart { padding: 1.25rem; }
+  .cubuk { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 2.75rem; }
+}

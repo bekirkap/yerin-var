@@ -1,0 +1,110 @@
+/* "Neden?" sayfası: belgeler, soru-yanıt, sözlük.
+   Bant, kart ve açılır not bolumler.css içinde. */
+
+/* --- Belgeler (22 Aralık 2026): kart değil, sayfa genişliğinde satırlar ---
+   Solda (dar) figür ve gündelik cümle, sağda (geniş) belgenin sözü. Sıra önceliği yok.
+   Dar ekranda belgenin sözü cümlenin altına iner. */
+
+.belgeler { padding-bottom: 2.5rem; }
+.belgeler > .kap:first-child .giris { margin-bottom: 2.5rem; }
+.haklar { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.hak { padding-block: 3rem; }
+.hak:nth-child(odd) { background: var(--krem); }
+.hak__ic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6rem;
+  gap: 1.25rem;
+  align-items: center;
+}
+.hak__cumle {
+  font-family: var(--baslik);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--cinar);
+  margin: 0;
+  text-wrap: balance;
+}
+.hak__figur svg { display: block; width: 100%; height: auto; }
+.hak__kanit { grid-column: 1 / -1; border-left: 4px solid var(--golge); padding-left: 1.1rem; }
+.hak__soz { margin: 0; font-size: 1.1875rem; line-height: 1.5; }
+.hak__soz strong { font-weight: 700; color: var(--cinar); }
+.hak__belge { margin: 0.9rem 0 0; font-size: 0.9375rem; font-weight: 700; }
+.hak__tur {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  background: var(--kum);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.hak__ek { margin: 0.25rem 0 0; font-size: 0.875rem; }
+.hak__kaynak { margin: 0.6rem 0 0.75rem; font-size: 0.875rem; }
+.hak__kaynak a { padding-block: 0.8rem; } /* dokunma alanı ≥ 44 px; satır düzenini bozmaz */
+.hak__asil blockquote { margin: 0.25rem 0 0; font-size: 1rem; line-height: 1.5; }
+.hak .rozet { margin: 0; }
+
+/* --- Soru-yanıt --- */
+
+.sorular { max-width: 44rem; border-bottom: 1px solid var(--cizgi); }
+.soru summary { font-size: 1.0625rem; text-decoration: none; justify-content: space-between; }
+.soru p { font-size: 1rem; }
+.soru[open] { padding-bottom: 0.75rem; }
+
+/* --- Sözlük --- */
+
+.sozluk { margin: 0; display: grid; gap: 0.75rem; }
+.sozluk__oge {
+  background: var(--beyaz);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  padding: 1rem 1.25rem;
+}
+.sozluk dt {
+  font-family: var(--baslik);
+  font-weight: 600;
+  font-size: 1.1875rem;
+  color: var(--cinar);
+  margin-bottom: 0.25rem;
+}
+.sozluk dd { margin: 0; font-size: 1rem; }
+
+/* --- Devam: yazı ortada, altında park şeridi (12 Aralık 2026) ---
+   Bölümün alt boşluğu yok: şeridin kum zemini doğrudan alt bölüme oturur.
+   Telefonda şerit sabit yükseklikte, kenarlardan kırpılır; bank ve figürler ortada kalır. */
+.devam { padding-bottom: 0; text-align: center; }
+.devam__yazi { display: flex; flex-direction: column; align-items: center; }
+.devam__yazi .giris { margin-inline: auto; }
+.devam__cizim { margin-top: 2rem; }
+.devam__cizim svg { display: block; width: 100%; height: 11rem; }
+/* Rüzgâr: şerit yaprakların önünde durur. İkinci ağaç geriden salınır; iki ağaç aynı anda sallanmasın.
+   Salınım kuralları ve durdurma/azaltma hareket.css'te (sahne--canli). */
+.devam__cizim { position: relative; z-index: 1; }
+.devam__cizim svg > g:nth-of-type(8) .agac__tac,
+.devam__cizim svg > g:nth-of-type(8) .agac__kumeler { animation-delay: -3.5s; }
+
+/* --- Geniş ekran --- */
+
+@media (min-width: 40rem) {
+  .devam__cizim svg { height: auto; }
+  .sozluk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 56rem) {
+  .sozluk { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+}
+
+@media (min-width: 64rem) {
+  .belgeler > .kap,
+  .hak__ic { max-width: 96rem; padding-inline: clamp(2rem, 3.5vw, 4rem); }
+  .hak { padding-block: 3.5rem; }
+  .hak__ic { grid-template-columns: 6.5rem 18.5rem minmax(0, 1fr); gap: 1.75rem; }
+  .hak__figur { order: -1; }
+  .hak__kanit { grid-column: auto; margin-left: 1.25rem; padding-left: 2.25rem; border-left-width: 5px; }
+  .hak__soz { font-size: 1.5625rem; line-height: 1.45; max-width: 44rem; }
+  .hak__belge { font-size: 1.0625rem; margin-top: 1.1rem; }
+  .hak__ek,
+  .hak__kaynak { font-size: 0.9375rem; max-width: 44rem; }
+  .hak__asil blockquote { max-width: 44rem; }
+}

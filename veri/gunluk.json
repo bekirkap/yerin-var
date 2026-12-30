@@ -1,0 +1,24 @@
+{
+  "aciklama": "Kampanya günlüğü. Her hafta bir girdi eklenir: { \"hafta\": 1, \"metin\": \"iki cümle\", \"video\": \"videonun adresi (boş bırakılabilir)\" }. 'ornek': true olan girdi yalnızca düzeni göstermek içindir; ilk gerçek girdi eklenince silinmelidir. Tarihler kampanya takviminden gelir (8 Şubat – 7 Mayıs 2027).",
+  "baslangic": "2027-02-08",
+  "bitis": "2027-05-07",
+  "haftaSayisi": 13,
+  "evreler": [
+    {
+      "ad": "Fark et",
+      "baslangic": "2027-02-08",
+      "bitis": "2027-02-28"
+    },
+    {
+      "ad": "Anla",
+      "baslangic": "2027-03-01",
+      "bitis": "2027-04-04"
+    },
+    {
+      "ad": "Paylaş",
+      "baslangic": "2027-04-05",
+      "bitis": "2027-05-07"
+    }
+  ],
+  "girdiler": []
+}

@@ -1,0 +1,52 @@
+/* Sahneler: çizimlerin sayfadaki yerleşimi. Şekillerin kendisi js/parcalar.js içinde. */
+
+.sahne { margin: 0; }
+.sahne svg { display: block; width: 100%; height: auto; }
+
+/* Açılış: telefonda yazı üstte, sahne altta; geniş ekranda yan yana */
+.acilis {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+.acilis__yazi > :last-child { margin-bottom: 0; }
+
+@media (min-width: 56rem) {
+  .acilis {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 3rem;
+  }
+}
+
+/* Parça kutusu sayfası (geliştirme) */
+.parcalar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+.parca {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem;
+  background: var(--beyaz);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.parca__cizim {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 9rem;
+  margin-bottom: 0.6rem;
+  padding: 0.5rem;
+  background: var(--krem);
+  border-radius: 8px;
+}
+.parca__cizim svg { max-width: 100%; max-height: 100%; width: auto; height: 100%; }
+.parca span { color: var(--murekkep); opacity: 0.8; }

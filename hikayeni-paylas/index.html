@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hikâyeni paylaş · Yerin Var</title>
+  <meta name="description" content="Mahallendeki yeşil alanı ve molanı anlat. Form isim istemez.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Yerin Var">
+  <meta property="og:title" content="Hikâyeni paylaş · Yerin Var">
+  <meta property="og:description" content="Mahallendeki yeşil alanı ve molanı anlat. Form isim istemez.">
+  <link rel="canonical" href="https://bekirkap.github.io/yerin-var/hikayeni-paylas/">
+  <meta property="og:url" content="https://bekirkap.github.io/yerin-var/hikayeni-paylas/">
+  <meta name="theme-color" content="#F7F3EA">
+  <link rel="icon" type="image/svg+xml" href="../gorsel/simge.svg">
+  <link rel="stylesheet" href="../stil/temel.css">
+  <link rel="stylesheet" href="../stil/yerlesim.css">
+  <link rel="stylesheet" href="../stil/bolumler.css">
+  <link rel="stylesheet" href="../stil/sahne.css">
+  <link rel="stylesheet" href="../stil/hareket.css">
+  <link rel="stylesheet" href="../stil/formlar.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="kap ust__ic">
+      <a class="marka" href="../"><img class="marka__logo" src="../gorsel/logo.svg" alt="" width="36" height="36"><span class="marka__ad">Yerin Var</span></a>
+
+      <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Menü</span>
+      </button>
+
+      <nav id="menu" class="menu" aria-label="Ana menü">
+        <ul class="menu__liste">
+          <li><a href="../neden/">Neden?</a></li>
+          <li><a href="../harita/">Harita</a></li>
+          <li><a href="../hikayeler/">Hikâyeler</a></li>
+          <li><a href="../mola-rehberi/">Mola rehberi</a></li>
+        </ul>
+        <a class="dugme dugme--cerceve menu__eylem" href="../hikayeni-paylas/" aria-current="page">Hikâyeni paylaş</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik" tabindex="-1">
+<section class="bant bant--acilis" aria-labelledby="hikaye-baslik">
+  <div class="kap">
+    <h1 id="hikaye-baslik">Hikâyeni paylaş</h1>
+    <p class="giris">Mahallendeki yeşil alanı ve molanı anlat. Adını sormuyoruz.</p>
+
+    <div data-hikaye-alani>
+      <p class="uyari" data-deneme-uyarisi hidden>Deneme: form henüz bağlanmadı; yazdıkların hiçbir yere gönderilmiyor.</p>
+
+      <form class="form" data-hikaye-formu data-mahalleler="../veri/harita/mahalle-adlari.json">
+        <div class="form__alan">
+          <label for="hikaye-ilce">Hangi ilçede yaşıyorsun?</label>
+          <select id="hikaye-ilce" name="ilce" required>
+            <option value="">Seç</option>
+            <option>Balçova</option>
+            <option>Bayraklı</option>
+            <option>Bornova</option>
+            <option>Buca</option>
+            <option>Çiğli</option>
+            <option>Gaziemir</option>
+            <option>Güzelbahçe</option>
+            <option>Karabağlar</option>
+            <option>Karşıyaka</option>
+            <option>Konak</option>
+            <option>Narlıdere</option>
+            <option>Başka bir ilçe</option>
+          </select>
+        </div>
+
+        <div class="form__alan" data-mahalle-alani hidden>
+          <label for="hikaye-mahalle">Hangi mahallede?</label>
+          <select id="hikaye-mahalle" name="mahalle" aria-describedby="mahalle-ipucu"><option value="">Belirtmek istemiyorum</option></select>
+          <p class="form__ipucu" id="mahalle-ipucu">Zorunlu değil. Seçersen hikâyenin altında yazar.</p>
+        </div>
+
+        <fieldset class="form__alan">
+          <legend>Kaç yaşındasın?</legend>
+          <label class="secenek"><input type="radio" name="yas" value="18 yaşından küçük" required><span>18 yaşından küçük</span></label>
+          <label class="secenek"><input type="radio" name="yas" value="18–24"><span>18–24</span></label>
+          <label class="secenek"><input type="radio" name="yas" value="25–44"><span>25–44</span></label>
+          <label class="secenek"><input type="radio" name="yas" value="45–64"><span>45–64</span></label>
+          <label class="secenek"><input type="radio" name="yas" value="65 ve üzeri"><span>65 ve üzeri</span></label>
+        </fieldset>
+
+        <div class="form__alan" data-veli-alani hidden>
+          <label class="secenek"><input type="checkbox" name="veliBilgisi" value="Velimin bilgisi ve izni var"><span>Velimin bu paylaşımdan haberi ve izni var.</span></label>
+          <p class="form__ipucu">18 yaşından küçüksen hikâyeni ancak velinin bilgisi ve izniyle alabiliriz.</p>
+        </div>
+
+        <div class="form__alan">
+          <label for="hikaye-deneyim">Hikâyen</label>
+          <p class="form__ipucu" id="hikaye-ipucu">Nerede mola veriyorsun, mahallende yeşil alan sana yetiyor mu? Adını, adresini ya da seni tanıtacak bir bilgi yazma.</p>
+          <textarea id="hikaye-deneyim" name="deneyim" maxlength="1500" required aria-describedby="hikaye-ipucu hikaye-sayac"></textarea>
+          <p class="form__sayac" id="hikaye-sayac" data-sayac>0 / 1.500</p>
+        </div>
+
+        <div class="form__alan">
+          <label for="hikaye-foto">Mola yerinin fotoğrafı</label>
+          <p class="form__ipucu" id="foto-ipucu">Zorunlu değil. Yeri göster, insanları değil: yüz, plaka ya da ev numarası görünmesin.</p>
+          <input id="hikaye-foto" class="dosya" name="foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="foto-ipucu">
+          <p class="form-hata" role="alert" data-foto-hata hidden></p>
+          <div class="foto-onizleme" data-foto-onizleme hidden>
+            <img alt="Seçtiğin fotoğrafın önizlemesi">
+            <button class="dugme dugme--cerceve" type="button" data-foto-kaldir>Fotoğrafı kaldır</button>
+          </div>
+          <div data-foto-izni hidden>
+            <label class="secenek"><input type="checkbox" name="fotoIzni" value="evet"><span>Fotoğrafı ben çektim ve içinde tanınan kimse yok.</span></label>
+          </div>
+        </div>
+
+        <fieldset class="form__alan">
+          <legend>Hikâyen sitede yayımlanabilir mi?</legend>
+          <label class="secenek"><input type="radio" name="yayinIzni" value="İsimsiz yayımlanabilir" required><span>Evet, isimsiz olarak yayımlanabilir.</span></label>
+          <label class="secenek"><input type="radio" name="yayinIzni" value="Yalnızca okunsun"><span>Hayır, yalnızca okunsun.</span></label>
+          <p class="form__ipucu">Hikâyeni ve fotoğrafını inceledikten sonra Hikâyeler sayfasında yayımlayabiliriz.</p>
+        </fieldset>
+
+        <p class="form-hata" role="alert" data-form-hata hidden></p>
+
+        <div>
+          <button class="dugme dugme--cinar" type="submit">Hikâyemi gönder</button>
+        </div>
+
+        <p class="kucuk-not">Form isim ve iletişim bilgisi istemez. Yanıtlar ve fotoğraflar projenin Google hesabında saklanır. Ayrıntısı <a href="../gizlilik/">Gizlilik</a> sayfasında.</p>
+      </form>
+      <noscript><p class="uyari">Bu form için tarayıcında betiklerin açık olması gerekiyor.</p></noscript>
+    </div>
+
+    <div class="kart" data-tesekkur hidden>
+      <h2 tabindex="-1" data-tesekkur-baslik>Teşekkürler.</h2>
+      <p class="giris">Hikâyeni okuyacağız; yayımlamadan önce sana söz verdiğimiz gibi isimsiz tutacağız.</p>
+      <p>Hikâyeni sonradan geri çekmek istersen bu kodu sakla:</p>
+      <p><span class="tesekkur__kod" data-kod></span></p>
+      <p class="kucuk-not" data-geri-cekme></p>
+      <p class="uyari" data-tesekkur-deneme hidden>Deneme: bu hikâye gönderilmedi; kod yalnızca gösterim içindir.</p>
+      <div data-onizleme-alani hidden>
+        <h3>Yayımlanırsa böyle görünecek</h3>
+        <div class="onizleme" data-onizleme></div>
+      </div>
+      <a class="dugme dugme--cerceve" href="../hikayeler/">Hikâyelere git</a>
+    </div>
+  </div>
+</section>
+<script type="application/json" data-form-ayarlari>{"formlar":{"anket":{"gonderimAdresi":"","dogrudanAdres":"","alanlar":{"ilce":"","yuruyerekPark":"","oturacakYer":"","yesilYeterli":""}},"hikaye":{"gonderimAdresi":"https://script.google.com/macros/s/AKfycbwLj-sdlnnVmq52LKaE8OwAvirjvehoafMNxt5Mx8TucULNlFS1Xqy4zZYeovGUlag/exec","_not":"araclar/hikaye-alici.gs kurulunca web uygulamasının /exec adresi gonderimAdresi alanına yazılır (Google Forms adresi değil; fotoğraf alamaz)."}},"eposta":""}</script>
+
+  </main>
+
+  <footer class="alt">
+    <div class="kap alt__ic">
+      <div class="alt__kimlik">
+        <p class="alt__ad">Yerin Var</p>
+        <p class="alt__aciklama">İzmir'de ücretsiz kamusal yeşil alana erişim ve dinlenme hakkı üzerine bir farkındalık kampanyası.</p>
+        <p class="alt__etiket">#YerinVar</p>
+      </div>
+      <nav class="alt__menu" aria-label="Alt menü">
+        <ul>
+          <li><a href="../neler-oldu/">Neler oldu?</a></li>
+          <li><a href="../hakkinda/">Hakkında</a></li>
+          <li><a href="../yontem/">Yöntem ve kaynaklar</a></li>
+          <li><a href="../gizlilik/">Gizlilik</a></li>
+          <li><a href="../erisilebilirlik/">Erişilebilirlik</a></li>
+        </ul>
+      </nav>
+      
+    </div>
+  </footer>
+
+  <script src="../js/menu.js" defer></script>
+  <script type="module" src="../js/ruzgar.js"></script>
+  <script type="module" src="../js/hikaye.js"></script>
+</body>
+</html>

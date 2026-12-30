@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neler oldu? · Yerin Var</title>
+  <meta name="description" content="Kampanyanın haftalık günlüğü.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Yerin Var">
+  <meta property="og:title" content="Neler oldu? · Yerin Var">
+  <meta property="og:description" content="Kampanyanın haftalık günlüğü.">
+  <link rel="canonical" href="https://bekirkap.github.io/yerin-var/neler-oldu/">
+  <meta property="og:url" content="https://bekirkap.github.io/yerin-var/neler-oldu/">
+  <meta name="theme-color" content="#F7F3EA">
+  <link rel="icon" type="image/svg+xml" href="../gorsel/simge.svg">
+  <link rel="stylesheet" href="../stil/temel.css">
+  <link rel="stylesheet" href="../stil/yerlesim.css">
+  <link rel="stylesheet" href="../stil/bolumler.css">
+  <link rel="stylesheet" href="../stil/sahne.css">
+  <link rel="stylesheet" href="../stil/hareket.css">
+  <link rel="stylesheet" href="../stil/icerik.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="kap ust__ic">
+      <a class="marka" href="../"><img class="marka__logo" src="../gorsel/logo.svg" alt="" width="36" height="36"><span class="marka__ad">Yerin Var</span></a>
+
+      <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Menü</span>
+      </button>
+
+      <nav id="menu" class="menu" aria-label="Ana menü">
+        <ul class="menu__liste">
+          <li><a href="../neden/">Neden?</a></li>
+          <li><a href="../harita/">Harita</a></li>
+          <li><a href="../hikayeler/">Hikâyeler</a></li>
+          <li><a href="../mola-rehberi/">Mola rehberi</a></li>
+        </ul>
+        <a class="dugme dugme--kil menu__eylem" href="../hikayeni-paylas/">Hikâyeni paylaş</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik" tabindex="-1">
+<section class="bant bant--acilis" aria-labelledby="gunluk-baslik" data-gunluk="../veri/gunluk.json">
+  <div class="kap">
+    <h1 id="gunluk-baslik">Neler oldu?</h1>
+    <p class="giris" data-gunluk-giris>Kampanyanın haftalık günlüğü: her hafta kısa bir not ve o haftanın videosu.</p>
+    <div data-gunluk-listesi>
+      <noscript><p>Günlüğü görmek için tarayıcında betiklerin açık olması gerekiyor.</p></noscript>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="alt">
+    <div class="kap alt__ic">
+      <div class="alt__kimlik">
+        <p class="alt__ad">Yerin Var</p>
+        <p class="alt__aciklama">İzmir'de ücretsiz kamusal yeşil alana erişim ve dinlenme hakkı üzerine bir farkındalık kampanyası.</p>
+        <p class="alt__etiket">#YerinVar</p>
+      </div>
+      <nav class="alt__menu" aria-label="Alt menü">
+        <ul>
+          <li><a href="../neler-oldu/" aria-current="page">Neler oldu?</a></li>
+          <li><a href="../hakkinda/">Hakkında</a></li>
+          <li><a href="../yontem/">Yöntem ve kaynaklar</a></li>
+          <li><a href="../gizlilik/">Gizlilik</a></li>
+          <li><a href="../erisilebilirlik/">Erişilebilirlik</a></li>
+        </ul>
+      </nav>
+      
+    </div>
+  </footer>
+
+  <script src="../js/menu.js" defer></script>
+  <script type="module" src="../js/ruzgar.js"></script>
+  <script type="module" src="../js/gunluk.js"></script>
+</body>
+</html>

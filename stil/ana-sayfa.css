@@ -1,0 +1,70 @@
+/* Ana sayfa: sekiz bölümün yerleşimi. Önce telefon; geniş ekran kuralları en altta.
+   Bant, kart, açılır not ve ilçe akışı (seçim, tahmin, sonuç, kademe kartları) bolumler.css içinde. */
+
+/* --- 2. Mesaj --- */
+
+.mesaj__cumle {
+  font-family: var(--baslik);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--cinar);
+  max-width: 44rem;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+}
+.mesaj .dugme { margin-top: 0.5rem; }
+
+/* --- 5. İnsanlar: beş karakter --- */
+
+.karakterler {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.karakter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  background: var(--beyaz);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.karakter:last-child { grid-column: 1 / -1; }
+.karakter__cizim { display: flex; justify-content: center; margin-bottom: 0.4rem; }
+.karakter__cizim svg { display: block; height: 8rem; width: auto; }
+.karakter b { font-size: 1rem; }
+.karakter span { opacity: 0.8; }
+
+/* --- 6. Mola --- */
+
+.mola__ic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.mola__cember { width: 11rem; margin-bottom: 1.5rem; }
+.mola__cember svg { display: block; width: 100%; height: auto; }
+.mola h2 { font-size: clamp(2rem, 1.5rem + 2.6vw, 3rem); margin-bottom: 0.5rem; }
+.mola__sayac {
+  min-height: 1.6em;
+  margin: 0 0 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Geniş ekran --- */
+
+@media (min-width: 56rem) {
+  .karakterler { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+  .karakter:last-child { grid-column: auto; }
+
+  .mola__cember { width: 14rem; }
+}

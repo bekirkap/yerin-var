@@ -1,0 +1,342 @@
+/* Hareket: az ve anlamlı. Bütün hareket kuralları bu dosyada.
+   Hareketi azaltmayı seçmiş cihazlarda hiçbiri çalışmaz (dosyanın sonu). */
+
+/* --- Rüzgâr: süzülen yapraklar ------------------------------------------- */
+
+/* Yapraklar bölümün zemininin üstünde, içeriğin arkasında durur. */
+[data-ruzgar] { position: relative; isolation: isolate; }
+[data-ruzgar] > .kap { position: relative; z-index: 1; }
+
+.ruzgar-katman {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.7;
+}
+[data-ruzgar='seyrek'] > .ruzgar-katman { opacity: 0.5; }
+.bant--cinar > .ruzgar-katman { opacity: 0.45; }
+
+/* Yol: bölümü soldan sağa geçer, bu sırada biraz alçalır. */
+.yaprak-yol {
+  position: absolute;
+  left: 0;
+  top: var(--y);
+  width: 100%;
+  animation: yaprak-gec var(--sure) linear forwards;
+  will-change: transform;
+}
+/* Salınım: yolun üstünde düzensiz bir iniş çıkış ve dönüş. */
+.yaprak-salinim {
+  display: block;
+  width: var(--boy);
+  animation: yaprak-salin var(--salinim) ease-in-out infinite alternate;
+}
+.yaprak-salinim svg { display: block; width: 100%; height: auto; }
+
+@keyframes yaprak-gec {
+  from { transform: translate(-12%, 0); }
+  to { transform: translate(104%, var(--dusus)); }
+}
+@keyframes yaprak-salin {
+  from { transform: translateY(-14px) rotate(calc(var(--aci) - 32deg)); }
+  to { transform: translateY(14px) rotate(calc(var(--aci) + 32deg)); }
+}
+
+.ruzgar-katman--bekliyor * { animation-play-state: paused; }
+
+/* "Hareketi durdur" düğmesi: sağ altta, küçük ve sabit */
+.ruzgar-dugme {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--dokunma);
+  padding: 0.4rem 0.9rem;
+  background: var(--krem);
+  color: var(--cinar);
+  border: 2px solid var(--cinar);
+  border-radius: 999px;
+  font: 700 0.875rem/1.2 var(--govde);
+  cursor: pointer;
+}
+.ruzgar-dugme[hidden] { display: none; }
+.ruzgar-dugme--gizli { visibility: hidden; }
+.ruzgar-dugme:hover { background: var(--kum); }
+.ruzgar-dugme:focus-visible { border-radius: 999px; }
+.ruzgar-dugme svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Düğme alt bölümün son satırını örtmesin. */
+.ruzgar-var .alt { padding-bottom: 4.75rem; }
+
+/* --- Kapak sahnesi: ağacın tacı hafifçe salınır ----------------------------- */
+
+.sahne--canli .agac__tac,
+.sahne--canli .agac__kumeler {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.sahne--canli .agac__tac { animation: tac-salin 8s ease-in-out infinite alternate; }
+.sahne--canli .agac__kumeler { animation: kume-salin 6s ease-in-out infinite alternate; }
+
+/* Çalı: ağaçla aynı rüzgârda, daha hafif. */
+.sahne--canli .cali { transform-box: fill-box; transform-origin: 50% 100%; animation: cali-salin 4.5s ease-in-out infinite alternate; }
+@keyframes cali-salin {
+  from { transform: skewX(-3deg); }
+  to { transform: skewX(4deg); }
+}
+/* Yan yana çizimler aynı anda oynamasın: --g bütün parçaları birlikte kaydırır. */
+.sahne--canli > li:nth-child(even) { --g: -3.1s; }
+.sahne--canli > li:nth-child(3) { --g: -1.6s; }
+.sahne--canli > li :is(.agac__tac, .agac__kumeler, .cali) { animation-delay: var(--g, 0s); }
+
+/* --- Kişiler: herkes kendi işini yapar (30 Aralık 2026) ----------------------- */
+/* Eksenler çizimde grubun (0, 0) noktasına getirildi; dönüş ve ölçekler oradan işler. */
+
+.sahne--canli :is(.atlar, .atlar__ip, .kol, .kol__on, .donus, .zipla, .bekler, .sikisik) {
+  transform-origin: 0 0;
+  animation: 1s linear var(--g, 0s) infinite;
+}
+
+/* İp atlayan çocuk: ip tepedeyken yerde, ip ayak altındayken havada. */
+.sahne--canli .atlar { animation-name: atla; animation-duration: 1.15s; }
+.sahne--canli .atlar__ip { animation-duration: 1.15s; }
+.sahne--canli .atlar__ip--on { animation-name: ip-on; }
+.sahne--canli .atlar__ip--arka { animation-name: ip-arka; }
+@keyframes atla {
+  0%, 24%, 76%, 100% { transform: translateY(9px); animation-timing-function: ease-out; }
+  50% { transform: translateY(-9px); animation-timing-function: ease-in; }
+}
+@keyframes ip-on {
+  0% { opacity: 1; transform: scaleY(1); animation-timing-function: ease-in-out; }
+  50% { opacity: 1; transform: scaleY(-0.9); }
+  50.01%, 99.99% { opacity: 0; transform: scaleY(-0.9); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes ip-arka {
+  0%, 49.99% { opacity: 0; transform: scaleY(-0.9); }
+  50% { opacity: 1; transform: scaleY(-0.9); animation-timing-function: ease-in-out; }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+/* El sallama: kol kalkar, el üç kez sallanır, kol iner. */
+.sahne--canli .kol--salla { animation-name: kol-kalk; animation-duration: 5s; }
+.sahne--canli .kol--salla .kol__on { animation-name: el-salla; animation-duration: 5s; }
+@keyframes kol-kalk {
+  0%, 12%, 72%, 100% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+  24%, 60% { transform: rotate(112deg); animation-timing-function: ease-in-out; }
+}
+@keyframes el-salla {
+  0%, 12%, 72%, 100% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+  24%, 36%, 48%, 60% { transform: rotate(70deg); animation-timing-function: ease-in-out; }
+  30%, 42%, 54% { transform: rotate(12deg); animation-timing-function: ease-in-out; }
+}
+
+/* Gerinme: çimende oturan öğrenci iki kolunu yukarı uzatır. */
+.sahne--canli .kol--gerin { animation-name: gerin; animation-duration: 6s; }
+.sahne--canli .kol--gerin .kol__on { animation-name: gerin-on; animation-duration: 6s; }
+@keyframes gerin {
+  0%, 20%, 78%, 100% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+  42%, 60% { transform: rotate(140deg); animation-timing-function: ease-in-out; }
+}
+@keyframes gerin-on {
+  0%, 20%, 78%, 100% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+  42%, 60% { transform: rotate(32deg); animation-timing-function: ease-in-out; }
+}
+
+/* Kendi çevresinde dönüş: dört görünüş, her biri çeyrek tur. */
+.sahne--canli .donus { animation-name: donus; animation-duration: 6s; }
+.sahne--canli .donus--1 { animation-delay: calc(var(--g, 0s) - 0.75s); }
+.sahne--canli .donus--2 { animation-delay: calc(var(--g, 0s) - 5.25s); }
+.sahne--canli .donus--3 { animation-delay: calc(var(--g, 0s) - 3.75s); }
+.sahne--canli .donus--4 { animation-delay: calc(var(--g, 0s) - 2.25s); }
+@keyframes donus {
+  0% { opacity: 1; transform: scaleX(0.71); animation-timing-function: ease-out; }
+  12.5% { opacity: 1; transform: scaleX(1); animation-timing-function: ease-in; }
+  25% { opacity: 1; transform: scaleX(0.71); }
+  25.01%, 99.99% { opacity: 0; transform: scaleX(0.71); }
+  100% { opacity: 1; transform: scaleX(0.71); }
+}
+
+/* Yeri yetmeyenler: ağırlığını bir ayağından ötekine verir; sandalye biraz ileri, biraz geri gider. */
+.sahne--canli .bekler { animation-name: bekle; animation-duration: 4s; }
+@keyframes bekle {
+  0%, 40%, 100% { transform: rotate(-1.6deg); animation-timing-function: ease-in-out; }
+  50%, 90% { transform: rotate(1.6deg); animation-timing-function: ease-in-out; }
+}
+.sahne--canli .sikisik { animation-name: ileri-geri; animation-duration: 3.6s; }
+@keyframes ileri-geri {
+  0%, 100% { transform: translateX(-4px); animation-timing-function: ease-in-out; }
+  50% { transform: translateX(4px); animation-timing-function: ease-in-out; }
+}
+.sahne--canli .zipla { animation-name: zipla; animation-duration: 1.9s; }
+@keyframes zipla {
+  0%, 45%, 75%, 100% { transform: none; animation-timing-function: ease-out; }
+  60% { transform: translateY(-9px); animation-timing-function: ease-in; }
+}
+
+@keyframes tac-salin {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(1deg); }
+}
+@keyframes kume-salin {
+  from { transform: rotate(-2.2deg) translateX(-1.5px); }
+  to { transform: rotate(2.2deg) translateX(2px); }
+}
+
+.ruzgar-durdu .sahne--canli .agac__tac,
+.ruzgar-durdu .sahne--canli .agac__kumeler,
+.ruzgar-durdu .sahne--canli .cali,
+.ruzgar-durdu .sahne--canli :is(.atlar, .atlar__ip, .kol, .kol__on, .donus, .zipla, .bekler, .sikisik) { animation: none; }
+
+/* --- Çınar dalı: bölümün üst köşesinden uzanır, dalları hafifçe sallanır ------- */
+
+.dal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: clamp(14rem, 52vw, 30rem);
+  pointer-events: none;
+  opacity: 0.5;
+}
+.dal svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dal--sol { right: auto; left: 0; transform: scaleX(-1); }
+.dal--kucuk { width: clamp(9rem, 34vw, 19rem); }
+.bant--cinar > .dal { opacity: 0.3; }
+
+.dal__ana { animation: dal-ana 9s ease-in-out infinite alternate; }
+.dal__sap { animation: dal-sap 5.2s ease-in-out infinite alternate; }
+.dal__sap--2 { animation-duration: 6.4s; animation-delay: -2.1s; }
+.dal__sap--3 { animation-duration: 4.6s; animation-delay: -1.2s; }
+.dal__sap--4 { animation-duration: 5.8s; animation-delay: -3.3s; }
+.dal__yaprak { animation: dal-yaprak 3.6s ease-in-out infinite alternate; }
+.dal__yaprak:nth-of-type(odd) { animation-duration: 4.3s; animation-delay: -1.4s; }
+
+@keyframes dal-ana {
+  from { transform: rotate(-0.8deg); }
+  to { transform: rotate(1.1deg); }
+}
+@keyframes dal-sap {
+  from { transform: rotate(-2.6deg); }
+  to { transform: rotate(3.2deg); }
+}
+@keyframes dal-yaprak {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(8deg); }
+}
+
+.ruzgar-durdu .dal__ana,
+.ruzgar-durdu .dal__sap,
+.ruzgar-durdu .dal__yaprak { animation: none; }
+
+/* --- İlçe sonucu: figürler ağacın altına birer birer gelir -------------------- */
+
+[data-sonuc-cizim] .kisi {
+  animation: kisi-gel 0.45s ease-out both;
+  animation-delay: calc(var(--sira) * 70ms);
+}
+/* Tahmin çubuğu kaydırılırken figürler beklemeden görünür. */
+.cizim--aninda .kisi { animation: none; }
+@keyframes kisi-gel {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- Harita: seçilen ilçe öne çıkar --------------------------------------------- */
+
+.harita__parca { transition: transform 0.25s ease; }
+.harita__ilce--secili .harita__parca { transform: scale(1.06); }
+
+/* --- Nefes çemberi: dört saniye al, altı saniye ver ----------------------------- */
+
+.mola--calisiyor .nefes__halka { animation: 10s infinite both; }
+.mola--calisiyor .nefes__halka--dis { animation-name: nefes-dis; }
+.mola--calisiyor .nefes__halka--orta { animation-name: nefes-orta; }
+.mola--calisiyor .nefes__halka--ic { animation-name: nefes-ic; }
+
+@keyframes nefes-dis {
+  0%, 100% { transform: scale(0.84); animation-timing-function: ease-in-out; }
+  40% { transform: scale(1.03); animation-timing-function: ease-in-out; }
+}
+@keyframes nefes-orta {
+  0%, 100% { transform: scale(0.8); animation-timing-function: ease-in-out; }
+  40% { transform: scale(1.08); animation-timing-function: ease-in-out; }
+}
+@keyframes nefes-ic {
+  0%, 100% { transform: scale(0.76); animation-timing-function: ease-in-out; }
+  40% { transform: scale(1.18); animation-timing-function: ease-in-out; }
+}
+
+/* --- Bölümler kaydırırken yumuşakça belirir ---------------------------------- */
+/* "belirme" sınıfını betik ekler; betik çalışmazsa içerik zaten görünür kalır. */
+
+.belirme [data-belir] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.belirme [data-belir].gorundu { opacity: 1; transform: none; }
+
+/* --- Hareketi azaltma tercihi: hiçbiri çalışmaz -------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ruzgar-katman { display: none; }
+  .sahne--canli .agac__tac,
+  .sahne--canli .agac__kumeler,
+  .sahne--canli .cali,
+  .sahne--canli :is(.atlar, .atlar__ip, .kol, .kol__on, .donus, .zipla, .bekler, .sikisik),
+  .dal__ana,
+  .dal__sap,
+  .dal__yaprak,
+  [data-sonuc-cizim] .kisi,
+  .mola--calisiyor .nefes__halka { animation: none; }
+  .belirme [data-belir] { opacity: 1; transform: none; transition: none; }
+  .harita__parca { transition: none; }
+  .harita__ilce--secili .harita__parca { transform: none; }
+}
+
+/* --- Harita: sınırlar çizilerek belirir ------------------------------------------ */
+/* "harita--canli" sınıfını betik ekler (hareket azaltma ve rüzgâr durdurma açık değilse);
+   betik çalışmazsa harita zaten tam görünür kalır. */
+
+.harita--canli .harita__cerceve {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: harita-cizil 1.5s ease forwards;
+  animation-delay: calc(var(--i) * 110ms);
+}
+.harita--canli .harita__parca,
+.harita--canli .harita__ad {
+  opacity: 0;
+  animation: harita-belir 0.7s ease forwards;
+  animation-delay: calc(var(--i) * 110ms + 700ms);
+}
+@keyframes harita-cizil { to { stroke-dashoffset: 0; } }
+@keyframes harita-belir { to { opacity: 1; } }
+
+.harita__ilce:hover .harita__parca { filter: brightness(0.94); }
+
+.buca--canli .buca__il,
+.buca--canli .buca__kat {
+  opacity: 0;
+  animation: harita-belir 0.9s ease forwards;
+  animation-delay: calc(var(--s, 0) * 450ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .harita--canli .harita__cerceve { animation: none; stroke-dashoffset: 0; }
+  .harita--canli .harita__parca,
+  .harita--canli .harita__ad,
+  .buca--canli .buca__il,
+  .buca--canli .buca__kat { animation: none; opacity: 1; }
+}

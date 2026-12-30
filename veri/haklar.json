@@ -1,0 +1,78 @@
+{
+  "aciklama": "Hak kartlarının metinleri. Madde metinleri 3 Aralık 2026'da kaynaklarından okundu; ayrıntı Web Sitesi Kararları.md bölüm 19. 'dogrulandi' false olan kartta alıntı gösterilmez, 'Doğrulanacak' rozeti çıkar. Sıralama öncelik bildirmez. 'vurgu': alıntının (varsa çevirinin) içinde kalın gösterilecek sözler; metin değişmez.",
+  "haklar": [
+    {
+      "kisaAd": "iheb-24",
+      "cumle": "Dinlenmek herkesin hakkı.",
+      "belge": "İnsan Hakları Evrensel Beyannamesi",
+      "madde": "madde 24",
+      "karakter": "calisan",
+      "tur": "hak",
+      "dogrulandi": true,
+      "alinti": "Her şahsın dinlenmeye, eğlenmeye, bilhassa çalışma müddetinin makul surette sınırlandırılmasına ve muayyen devrelerde ücretli tatillere hakkı vardır.",
+      "vurgu": ["dinlenmeye, eğlenmeye", "hakkı vardır"],
+      "not": "Metnin dili eski bir çeviriye aittir.",
+      "kaynakAd": "BM İnsan Hakları Yüksek Komiserliği, Türkçe metin",
+      "kaynakAdres": "https://www.ohchr.org/en/human-rights/universal-declaration/translations/turkish-turkce"
+    },
+    {
+      "kisaAd": "anayasa-56",
+      "cumle": "Sağlıklı ve dengeli bir çevrede yaşamak hakkın.",
+      "belge": "Türkiye Cumhuriyeti Anayasası",
+      "madde": "madde 56",
+      "karakter": "ogrenci",
+      "tur": "hak",
+      "dogrulandi": true,
+      "alinti": "Herkes, sağlıklı ve dengeli bir çevrede yaşama hakkına sahiptir.",
+      "vurgu": ["Herkes, sağlıklı ve dengeli bir çevrede yaşama hakkına sahiptir."],
+      "not": "Maddenin birinci fıkrası.",
+      "kaynakAd": "Anayasa Mahkemesi",
+      "kaynakAdres": "https://www.anayasa.gov.tr/tr/mevzuat/anayasa/"
+    },
+    {
+      "kisaAd": "chs-31",
+      "cumle": "Her çocuğun dinlenmeye ve oynamaya hakkı var.",
+      "belge": "Çocuk Haklarına Dair Sözleşme",
+      "madde": "madde 31",
+      "karakter": "cocuk",
+      "tur": "hak",
+      "dogrulandi": true,
+      "alinti": "Taraf Devletler çocuğun dinlenme, boş zaman değerlendirme, oynama ve yaşına uygun eğlence (etkinliklerinde) bulunma ve kültürel ve sanatsal yaşama serbestçe katılma hakkını tanırlar.",
+      "vurgu": ["çocuğun dinlenme", "oynama", "hakkını tanırlar"],
+      "not": "Maddenin birinci fıkrası.",
+      "kaynakAd": "UNICEF Türkiye",
+      "kaynakAdres": "https://www.unicef.org/turkiye/%C3%A7ocuk-haklar%C4%B1na-dair-s%C3%B6zle%C5%9Fme"
+    },
+    {
+      "kisaAd": "ehs-30",
+      "cumle": "Engelliler dinlenmeye ve eğlenceye herkesle eşit katılabilmeli.",
+      "belge": "Engellilerin Haklarına İlişkin Sözleşme",
+      "madde": "madde 30",
+      "karakter": "tekerlekli",
+      "tur": "hak",
+      "dogrulandi": true,
+      "alinti": "Taraf Devletler, engellilerin eğlence, dinlenme ve spor etkinliklerine diğer bireylerle eşit koşullar altında katılımını sağlamak amacıyla aşağıda yazılı tedbirleri alır: […] (c) Engellilerin spor, eğlence yerleri ile turistik alanlara erişimini sağlamak;",
+      "vurgu": ["engellilerin eğlence, dinlenme", "diğer bireylerle eşit koşullar altında katılımını sağlamak"],
+      "not": "Maddenin beşinci fıkrasından; aradaki bentler kısaltıldı.",
+      "kaynakAd": "Resmî Gazete, 14 Temmuz 2009, sayı 27288",
+      "kaynakAdres": "https://www.resmigazete.gov.tr/eskiler/2009/07/20090714-1.htm"
+    },
+    {
+      "kisaAd": "ska-11-7",
+      "cumle": "Yeşil alana herkes ulaşabilmeli.",
+      "belge": "BM Sürdürülebilir Kalkınma Amacı 11",
+      "madde": "Hedef 11.7",
+      "karakter": "yasli",
+      "tur": "hedef",
+      "dogrulandi": true,
+      "alinti": "By 2030, provide universal access to safe, inclusive and accessible, green and public spaces, in particular for women and children, older persons and persons with disabilities",
+      "alintiDili": "en",
+      "ceviri": "2030'a kadar herkesin, özellikle kadınların, çocukların, yaşlıların ve engellilerin güvenli, kapsayıcı ve erişilebilir yeşil alanlara ve kamusal alanlara erişmesini sağlamak.",
+      "ceviriNotu": "Türkçesi bizim çevirimizdir; resmî çeviri değildir.",
+      "vurgu": ["herkesin", "yeşil alanlara", "erişmesini sağlamak"],
+      "not": "Bu bir hak değil; devletlerin 2030'a kadar ulaşmayı kabul ettiği bir hedef.",
+      "kaynakAd": "BM Ekonomik ve Sosyal İşler Dairesi",
+      "kaynakAdres": "https://sdgs.un.org/goals/goal11"
+    }
+  ]
+}

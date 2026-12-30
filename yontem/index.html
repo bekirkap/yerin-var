@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yöntem ve kaynaklar · Yerin Var</title>
+  <meta name="description" content="Haritayı nasıl yaptık, neyi park saydık, sayılar neyi göstermez ve bütün kaynaklar.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Yerin Var">
+  <meta property="og:title" content="Yöntem ve kaynaklar · Yerin Var">
+  <meta property="og:description" content="Haritayı nasıl yaptık, neyi park saydık, sayılar neyi göstermez ve bütün kaynaklar.">
+  <link rel="canonical" href="https://bekirkap.github.io/yerin-var/yontem/">
+  <meta property="og:url" content="https://bekirkap.github.io/yerin-var/yontem/">
+  <meta name="theme-color" content="#F7F3EA">
+  <link rel="icon" type="image/svg+xml" href="../gorsel/simge.svg">
+  <link rel="stylesheet" href="../stil/temel.css">
+  <link rel="stylesheet" href="../stil/yerlesim.css">
+  <link rel="stylesheet" href="../stil/bolumler.css">
+  <link rel="stylesheet" href="../stil/sahne.css">
+  <link rel="stylesheet" href="../stil/hareket.css">
+  <link rel="stylesheet" href="../stil/metin.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="kap ust__ic">
+      <a class="marka" href="../"><img class="marka__logo" src="../gorsel/logo.svg" alt="" width="36" height="36"><span class="marka__ad">Yerin Var</span></a>
+
+      <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Menü</span>
+      </button>
+
+      <nav id="menu" class="menu" aria-label="Ana menü">
+        <ul class="menu__liste">
+          <li><a href="../neden/">Neden?</a></li>
+          <li><a href="../harita/">Harita</a></li>
+          <li><a href="../hikayeler/">Hikâyeler</a></li>
+          <li><a href="../mola-rehberi/">Mola rehberi</a></li>
+        </ul>
+        <a class="dugme dugme--kil menu__eylem" href="../hikayeni-paylas/">Hikâyeni paylaş</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik" tabindex="-1">
+<section class="bant bant--acilis" aria-labelledby="yontem-baslik">
+  <div class="kap">
+    <h1 id="yontem-baslik">Yöntem ve kaynaklar</h1>
+    <div class="metin">
+      <p class="giris">Haritadaki sayılar nereden geliyor, neyi gösteriyor, neyi göstermiyor? Hepsi bu sayfada.</p>
+      <nav class="ozet icindekiler" aria-label="Bu sayfada">
+        <ol>
+          <li><a href="#yontem">Nasıl hesapladık?</a></li>
+          <li><a href="#sayilan">Neyi park saydık, neyi saymadık?</a></li>
+          <li><a href="#ikincil">Uzak yeşil alanlar da sayılınca</a></li>
+          <li><a href="#mahalleler">Hangi mahalleleri taradık?</a></li>
+          <li><a href="#siralama">Sıralama nasıl yapıldı?</a></li>
+          <li><a href="#harita">Harita nasıl çizildi?</a></li>
+          <li><a href="#kisiler">Dört kişi ve yer ölçüleri</a></li>
+          <li><a href="#agac">Bir ağaç ne demek?</a></li>
+          <li><a href="#dagilim">Yeşil alan nüfusa nasıl dağılıyor?</a></li>
+          <li><a href="#yardim">Sosyal yardım kaydı</a></li>
+          <li><a href="#sinirlar">Bu sayılar neyi göstermez?</a></li>
+          <li><a href="#kaynaklar">Kaynaklar</a></li>
+          <li><a href="#degisiklikler">Bu sayfada neler değişti?</a></li>
+        </ol>
+      </nav>
+
+      <section class="yontem-bolum" id="yontem" aria-labelledby="yontem-baslik">
+<h2 id="yontem-baslik">Nasıl hesapladık?</h2>
+<p>Tek bir soruya baktık: herkes aynı anda dışarı çıksa, kişi başına ne kadar kamusal yeşil alan düşer?</p>
+<p class="formul"><b>Kişi başına yeşil alan</b> = parkların toplam alanı ÷ orada yaşayan kişi sayısı</p>
+<ol>
+  <li><b>Haritadaki parklar:</b> OpenStreetMap'te çizili parkların sınırlarını aldık.</li>
+  <li><b>Uydu taraması:</b> merkez mahalleleri uydu görüntüsünde parça parça taradık, haritada olmayan parkları ekledik.</li>
+  <li><b>Belediye listesi:</b> İzmir Büyükşehir Belediyesi'nin park listesinden eksik kalan 14 parkı ekledik.</li>
+  <li><b>İkinci arama:</b> Google ve Yandex haritalarında 342 aday daha bulduk. Uydu görüntüsünde tek tek baktık; 198 tanesini ekledik, 144 tanesini eledik. Sonradan taradığımız Egemenlik mahallesinde (Bornova) 3 park daha ekledik.</li>
+  <li><b>Çıkarma:</b> haritada park diye çizilmiş ama park olmayan 9 yeri hesaptan çıkardık.</li>
+</ol>
+<p>Taramayı ve kontrolleri yapay zekâ yardımıyla yaptık. Yerinde kontrol yapmadık; sayılar bu yüzden yaklaşıktır.</p>
+      </section>
+
+      <section class="yontem-bolum" id="sayilan" aria-labelledby="sayilan-baslik">
+<h2 id="sayilan-baslik">Neyi park saydık, neyi saymadık?</h2>
+<p>Üç ölçüte baktık: ücretsiz mi, herkese açık mı, içinde durup dinlenilebiliyor mu? Bir de gündelik bir yürüyüşle gidilebilmeli.</p>
+<h3>Saydıklarımız</h3>
+<ul><li>Mahalle parkları ve kent parkları</li><li>Rekreasyon alanları</li><li>Park olarak düzenlenmiş kıyı yeşili</li><li>Kültürpark. Konak'taki yeşil alanın büyük bir parçası; Mimar Sinan mahallesinin değerini de o yükseltiyor.</li></ul>
+<h3>Saymadıklarımız</h3>
+<ul><li>Ormanlar ve yürüyerek gidilmesi zor büyük doğal alanlar. Bir bölümünü <a href="#ikincil">ikinci bir sayımda</a> gösteriyoruz.</li><li>Yeşili olmayan meydanlar, tek başına duran oyun alanları ve spor sahaları</li><li>Refüjler, yol kenarı yeşili ve mezarlıklar</li><li>Site ve okul bahçeleri, kampüsler, girişi ücretli yerler</li><li>Bir mahalleye komşu parktan taşan, 50 m²'den küçük parçalar</li></ul>
+<p>Bir parkın içindeki çizili bina, otopark ve inşaat alanını düştük. Yolları, havuzları ve sahaları düşmedik.</p>
+      </section>
+
+      <section class="yontem-bolum" id="ikincil" aria-labelledby="ikincil-baslik">
+<h2 id="ikincil-baslik">Uzak yeşil alanlar da sayılınca</h2>
+<p>Harita sayfası “Yalnız parklar” sayımıyla açılır. Sol üstten “Uzak yeşil alanlar da” seçilince, yürüyerek gitmesi zor olan kent ormanları ve büyük doğal alanlar da eklenir. Renkler, sıralama ve ayrıntılar bu sayıma göre değişir.</p>
+<p>Eklenen yerler altı ilçede:</p>
+<div class="tablo"><table><thead><tr><th scope="col">İlçe</th><th scope="col">Yalnız parklar</th><th scope="col">Uzak alanlar da</th><th scope="col">Eklenen yer</th></tr></thead><tbody>
+<tr><th scope="row">Narlıdere</th><td>3,2 m²</td><td>39,2 m²</td><td>Balçova Terapi Ormanı'nın ilçedeki kısmı</td></tr>
+<tr><th scope="row">Güzelbahçe</th><td>3,9 m²</td><td>20,3 m²</td><td>Olivelo</td></tr>
+<tr><th scope="row">Balçova</th><td>3,5 m²</td><td>10,5 m²</td><td>İnciraltı Kent Ormanı</td></tr>
+<tr><th scope="row">Bayraklı</th><td>2,5 m²</td><td>7,5 m²</td><td>Seyirtepesi ve yanındaki adsız alan</td></tr>
+<tr><th scope="row">Konak</th><td>3,8 m²</td><td>5,4 m²</td><td>Yeşildere Ormanı, Şehitler Korusu</td></tr>
+<tr><th scope="row">Buca</th><td>1,6 m²</td><td>3,2 m²</td><td>Barış Manço Ormanı, Portakal Vadisi</td></tr>
+<tr><th scope="row">11 ilçe ortalaması</th><td>2,3 m²</td><td>4,5 m²</td><td></td></tr>
+</tbody></table></div>
+<p>Öbür beş ilçede eklenen yer yok; yalnızca sıraları değişebilir.</p>
+<ul>
+  <li><b>Neden ayrı?</b> Tek bir orman bir ilçenin sayısını katlayabiliyor. Ama her gün yürüyerek gidilen park ile şehrin kıyısındaki orman aynı şey değil.</li>
+  <li><b>Doğrulamadığımız:</b> bu yerlerin her köşesine girilip girilemediğine yerinde bakmadık.</li>
+  <li><b>Yine saymadığımız:</b> yürüyüş ya da dinlenme alanı olmayan düz ormanlar, üniversite ve özel arazi ormanları, taramadığımız mahallelerde kalan ormanlar.</li>
+</ul>
+      </section>
+
+      <section class="yontem-bolum" id="mahalleler" aria-labelledby="mahalleler-baslik">
+<h2 id="mahalleler-baslik">Hangi mahalleleri taradık?</h2>
+<p>İzmir'in 30 ilçesinden 11 merkez ilçeye baktık. Bu ilçelerdeki 357 mahalleyi uydu görüntüsünde taradık. Merkezin dışında kalan 30 mahalleyi taramadık.</p>
+<p>Taramadığımız mahallelerin nüfusunu da yeşil alanını da ilçe hesabına katmadık. Böylece bölünen ve bölen aynı yerleri kapsıyor. Bu yüzden Buca Göleti gerçek ve büyük bir park olsa da Buca'nın sayısında yok.</p>
+<p><b>300 metre çevresi:</b> insanlar mahalle sınırında durmaz. Mahallenin dışına 300 metre taşan ikinci bir değer de hesapladık. O parkları komşu mahalleler de kullandığı için sıralamada bu değeri kullanmadık. Uydudan ve belediye listesinden eklediğimiz bazı parklar bu değerde eksik.</p>
+      </section>
+
+      <section class="yontem-bolum" id="siralama" aria-labelledby="siralama-baslik">
+<h2 id="siralama-baslik">Sıralama nasıl yapıldı?</h2>
+<p>İlçeleri ve mahalleleri kişi başına yeşil alana göre, çoktan aza dizdik. Mahalle sıralamasında, taradığımız ve en az 1.000 kişinin yaşadığı 314 mahalle var.</p>
+<p>Nüfusu 1.000'in altında olan mahallede sayı kolayca büyür ya da küçülür. Değerini gösteriyoruz, ama sıralamıyoruz. Park bulamadığımız mahalleler son sırayı paylaşıyor.</p>
+<p>“En çok” ve “en az” yalnızca bu 11 ilçe ve bu 314 mahalle içindir. İzmir'in tamamı için değil.</p>
+      </section>
+
+      <section class="yontem-bolum" id="harita" aria-labelledby="harita-baslik">
+<h2 id="harita-baslik">Harita nasıl çizildi?</h2>
+<p>İlçe, mahalle ve park sınırlarını OpenStreetMap'ten aldık ve sadeleştirdik. Bunlar resmî sınır belgesi değildir.</p>
+<ul>
+  <li><b>Renk:</b> sıraya göre değişir. Açık yeşil yeşil alanı çok, gri az demek.</li>
+  <li><b>Koyu yeşil:</b> saydığımız park. Google ve Yandex'ten eklediklerimizin çoğunun sınırını uydu görüntüsüne bakarak kendimiz çizdik; alanları yaklaşık.</li>
+  <li><b>Zeytin yeşili:</b> uzak yeşil alan. Yalnızca “Uzak yeşil alanlar da” seçiliyken görünür.</li>
+  <li><b>Kesik çizgili daire:</b> belediye listesindeki park. Sınırını bilmediğimiz için aynı büyüklükte bir daire koyduk.</li>
+  <li><b>Yalnızca çizgisi olan park:</b> taramadığımız mahallede kaldığı için saymadığımız park.</li>
+  <li><b>Düz gri mahalle:</b> taradık, park bulamadık.</li>
+  <li><b>Çizgili mahalle:</b> taramadık. Park var ya da yok diyemeyiz.</li>
+  <li><b>Kesik çerçeve:</b> nüfusu 1.000'in altında.</li>
+</ul>
+      </section>
+
+      <section class="yontem-bolum" id="kisiler" aria-labelledby="kisiler-baslik">
+<h2 id="kisiler-baslik">Dört kişi ve yer ölçüleri</h2>
+<p>Harita sayfasında bir çocuk, bir öğrenci, yaşlı biri ve tekerlekli sandalye kullanan biri var. Bu kişiler temsili. İlçelerde kaç çocuk, yaşlı ya da engelli yaşadığına bakmadık. Dört çizimde de kullandığımız sayı aynı: kişi başına yeşil alan.</p>
+<p>Yeşil kare ile kişi aynı ölçekte çizildi. Kesik çizgi, o iş için gereken yaklaşık yer:</p>
+<div class="tablo"><table><thead><tr><th scope="col">Kim, ne için</th><th scope="col">Gereken yer</th><th scope="col">Ölçü nereden</th></tr></thead><tbody>
+<tr><th scope="row">Çocuk, ip atlamak</th><td>1,8 × 1,8 m = 3,2 m²</td><td>Bizim seçimimiz; güvenilir bir kaynak bulamadık</td></tr>
+<tr><th scope="row">Tekerlekli sandalye, tam dönüş</th><td>1,5 m çaplı daire; 1,5 × 1,5 m = 2,3 m²</td><td>150 cm çap: <a href="#kaynaklar">2011/1 sayılı tebliğ</a></td></tr>
+<tr><th scope="row">Yaşlı, iki kişilik bank ve önü</th><td>1,4 × 1,4 m = 2,0 m²</td><td>Parçaları <a href="#kaynaklar">iki kaynaktan</a>, birleştiren biziz</td></tr>
+<tr><th scope="row">Öğrenci, çimene oturmak</th><td>1,35 × 1,35 m = 1,8 m²</td><td><a href="#kaynaklar">Yere oturma çalışması, 2022</a></td></tr>
+</tbody></table></div>
+<ul>
+  <li><b>Öğrenci:</b> çalışma, kamusal alanda bağdaş kurup oturmak için bu yeri öneriyor. Oturma ve kalkma hareketi de içinde. Ölçülen 50 kişinin yaş ortalaması 66; öğrenciler için ayrı bir ölçü bulamadık.</li>
+  <li><b>Yaşlı:</b> en az 1,07 metre uzunlukta ve yaklaşık 60 santimetre derinlikte bir bank ile önünde 1,2 metre boşluk, toplam 1,9 m² ediyor. Biz 2,0 m² aldık. Boşluğu 60 santimetreye indirirsek gereken yer 1,3 m² olur ve sonuç Karabağlar için “yetiyor”a döner.</li>
+  <li><b>Çocuk:</b> ip atlamak için yayımlanmış, güvenilir bir ölçü bulamadık. Bu ölçü bir tahmin.</li>
+</ul>
+<p>“Yer yetmiyor”, o kişinin parka gidemeyeceği anlamına gelmez. Herkes parka aynı anda gitmez. Bu, farkı göze görünür kılan bir karşılaştırma. Parkta rampa, bank ya da oyun alanı olup olmadığını da söylemez.</p>
+      </section>
+
+      <section class="yontem-bolum" id="agac" aria-labelledby="agac-baslik">
+<h2 id="agac-baslik">Bir ağaç ne demek?</h2>
+<p>50 m² yeşil alanı bir ağaç saydık: tacı yaklaşık 8 metre olan bir ağacın gölgesi. “Bir ağacı 19 kişi paylaşıyor”, 50 m² yeşil alana 19 kişi düşüyor demek.</p><p>Bu bizim seçtiğimiz bir birim. Gerçek ağaç sayısı değil.</p>
+      </section>
+
+      <section class="yontem-bolum" id="dagilim" aria-labelledby="dagilim-baslik">
+<h2 id="dagilim-baslik">Yeşil alan nüfusa nasıl dağılıyor?</h2>
+<p>Taradığımız 357 mahalleyi kişi başına yeşil alanı en azdan en çoğa dizdik. Bu mahallelerde yaklaşık 2,9 milyon kişi yaşıyor. Nüfusu eşit on gruba ayırdık ve her grubun mahallelerine toplam yeşil alanın yüzde kaçının düştüğüne baktık.</p>
+<ul>
+  <li><b>En çok yeşili olan yüzde 10:</b> yeşil alanın yaklaşık yüzde 49'u bu grubun mahallelerinde.</li>
+  <li><b>En az yeşili olan yüzde 50:</b> yeşil alanın yaklaşık yüzde 9'u bu yarının mahallelerinde.</li>
+  <li><b>Hiç park bulamadığımız mahalleler:</b> nüfusun yaklaşık yüzde 9'u burada yaşıyor.</li>
+</ul>
+<h3>Ne demek değil?</h3>
+<ul>
+  <li><b>Sahiplik değil.</b> Parklar herkese açık. Sayı, yeşil alanın kimin mahallesinde olduğunu gösterir; kimin kullandığını göstermez.</li>
+  <li><b>Kişileri değil, mahalleleri karşılaştırır.</b> Aynı mahalledeki herkese eşit pay yazdık.</li>
+  <li><b>İzmir'in tamamı değil.</b> Yalnızca 11 merkez ilçede taradığımız mahalleler.</li>
+  <li><b>Az nüfuslu mahalleler de içinde.</b> Nüfusu 1.000'in altındakileri çıkarınca yüzde 49, yüzde 46'ya iniyor; sonuç değişmiyor.</li>
+</ul>
+      </section>
+
+      <section class="yontem-bolum" id="yardim" aria-labelledby="yardim-baslik">
+<h2 id="yardim-baslik">Sosyal yardım kaydı</h2>
+<p>İzmir Büyükşehir Belediyesi'nin açık verisinden 2025 yılını aldık. Sayı, 1.000 kişiye düşen yardım kaydını gösteriyor.</p>
+<ul>
+  <li><b>Kişi sayısı değil.</b> Aynı kişi yıl içinde birden çok kez sayılmış olabilir.</li>
+  <li><b>Yoksulluk oranı değil.</b> Yalnızca belediyenin ulaştırdığı yardımların kaydı.</li>
+  <li><b>Toplu yemek dağıtımı yok.</b> O kayıtlar dağıtımın yapıldığı yere yazılıyor.</li>
+</ul>
+<h3>Beş grup</h3>
+<p>Mahalleleri yardım kaydı en azdan en çoğa dizdik ve nüfusu eşit beş gruba ayırdık. Yardım kaydı en çok olan grupta kişi başına yeşil alan, en az olan gruptakinin yaklaşık dörtte biri. Aradaki gruplarda düşüş her adımda aynı değil: ikinci ve üçüncü grup neredeyse eşit.</p>
+<h3>Neye işaret ediyor?</h3>
+<p>Belediyenin sosyal yardımı, ekonomik desteğe ihtiyaç duyulan yerler hakkında bir ipucu verir. Yardım kaydının çok olduğu mahallelerde yeşil alanın az olması, ekonomik eşitsizlik ile yeşil alan eşitsizliğinin aynı mahallelerde buluştuğuna işaret ediyor.</p>
+<h3>Ne demek değil?</h3>
+<p>Biri diğerine yol açıyor demek değil. Mahallelerin gelirini de ölçmedik. 313 mahallede iki sıralama arasındaki ilişki −0,54 (−1 tam ters, 0 ilişki yok demek). Mahallenin 300 metre çevresine de bakınca ilişki zayıflıyor: −0,25. Balçova, Güzelbahçe, Gaziemir ve Bornova'nın kendi içinde belirgin değil.</p>
+      </section>
+
+      <section class="yontem-bolum" id="sinirlar" aria-labelledby="sinirlar-baslik">
+<h2 id="sinirlar-baslik">Bu sayılar neyi göstermez?</h2>
+<ul>
+  <li><b>Kayıtlı nüfus, orada yaşayan herkes değildir.</b> Öğrencisi çok olan ilçelerde yeşil alanı paylaşan kişi daha fazla olabilir.</li>
+  <li><b>Yıllar aynı değil.</b> Harita verisi Aralık 2026'yı, nüfus ve yardım verisi 2025'i gösterir.</li>
+  <li><b>Eksik park olabilir.</b> Hiçbir haritada işaretli olmayan küçük bir parkı görmemiş olabiliriz. Gerçek değer biraz daha yüksek olabilir.</li>
+  <li><b>İlçe ortalaması, ilçenin içindeki farkı gizler.</b> Mahallelere de bu yüzden baktık.</li>
+  <li><b>Büyüklük, kalite değildir.</b> Oturacak yer, bakım, rampa ya da güvenlik hakkında bir şey söylemez.</li>
+  <li><b>Zaman içindeki değişimi göstermez.</b> Yeşil alanın azaldığını ya da arttığını gösteren bir verimiz yok.</li>
+</ul>
+      </section>
+
+      <section class="yontem-bolum" id="kaynaklar" aria-labelledby="kaynaklar-baslik">
+<h2 id="kaynaklar-baslik">Kaynaklar</h2>
+<h3>Veri</h3>
+<ul class="kaynak-listesi">
+  <li><b>Parklar ve sınırlar:</b> <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, © OpenStreetMap katkıcıları, Open Database License. Alındığı tarih: 5 ve 6 Aralık 2026; haritadaki komşu ilçeler ve kıyı 11 Aralık 2026.</li>
+  <li><b>Uydu görüntüsü:</b> Esri World Imagery. Yalnızca bakmak için kullandık; sitede görüntü yok.</li>
+  <li><b>Eksik park araması:</b> Google Haritalar ve Yandex Haritalar. Aralık 2026'da bakıldı.</li>
+  <li><b>Park listesi:</b> İzmir Büyükşehir Belediyesi Açık Veri Portalı, <a href="https://acikveri.bizizmir.com/dataset/kuzey-guney-alani-park-sayilari" rel="noopener">Kuzey ve Güney Alanı park sayıları</a>, CC BY 4.0.</li>
+  <li><b>Nüfus:</b> Türkiye İstatistik Kurumu, <a href="https://veriportali.tuik.gov.tr/tr/press/53899" rel="noopener">adrese dayalı nüfus kayıt sistemi, 2025</a>.</li>
+  <li><b>Sosyal yardım:</b> İzmir Büyükşehir Belediyesi Açık Veri Portalı, <a href="https://acikveri.bizizmir.com/tr/dataset/yapilan-sosyal-yardimlar" rel="noopener">yapılan sosyal yardımlar, 2025</a>.</li>
+  <li><b>Tekerlekli sandalye dönüş alanı:</b> <a href="https://aile.gov.tr/eyhgm/mevzuat/ulusal-mevzuat/tebligler/turizm-tesislerinin-belgelendirilmesine-ve-niteliklerine-iliskin-yonetmeligin-uygulanmasina-dair-teblig-teblig-no-2011-1/" rel="noopener">Turizm tesisleriyle ilgili 2011/1 sayılı tebliğ</a>. Tesislerin içi için yazılmış; biz ölçüyü ödünç aldık.</li>
+  <li><b>Yere oturma alanı:</b> <a href="https://ph02.tci-thaijo.org/index.php/ienj/article/download/246582/168441/891383" rel="noopener">Thai Industrial Engineering Network Journal, cilt 8, sayı 2, 2022</a> (Tayca, İngilizce özetli).</li>
+  <li><b>Bank ölçüsü:</b> <a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/" rel="noopener">ABD erişilebilir tasarım standartları, 2010, madde 903</a> (İngilizce).</li>
+  <li><b>Bankın önündeki boşluk:</b> <a href="https://wheelsforwellbeing.org.uk/benches-and-seating-in-public-spaces/" rel="noopener">Wheels for Wellbeing, kamusal alanda oturma rehberi</a> (İngilizce).</li>
+</ul>
+<h3>Hak belgeleri</h3>
+<p>“Neden?” sayfasındaki alıntıları şu kaynaklardan okuduk:</p>
+<ul class="kaynak-listesi">
+<li>İnsan Hakları Evrensel Beyannamesi, madde 24. <a href="https://www.ohchr.org/en/human-rights/universal-declaration/translations/turkish-turkce" rel="noopener">BM İnsan Hakları Yüksek Komiserliği, Türkçe metin</a></li>
+          <li>Türkiye Cumhuriyeti Anayasası, madde 56. <a href="https://www.anayasa.gov.tr/tr/mevzuat/anayasa/" rel="noopener">Anayasa Mahkemesi</a></li>
+          <li>Çocuk Haklarına Dair Sözleşme, madde 31. <a href="https://www.unicef.org/turkiye/%C3%A7ocuk-haklar%C4%B1na-dair-s%C3%B6zle%C5%9Fme" rel="noopener">UNICEF Türkiye</a></li>
+          <li>Engellilerin Haklarına İlişkin Sözleşme, madde 30. <a href="https://www.resmigazete.gov.tr/eskiler/2009/07/20090714-1.htm" rel="noopener">Resmî Gazete, 14 Temmuz 2009, sayı 27288</a></li>
+          <li>BM Sürdürülebilir Kalkınma Amacı 11, Hedef 11.7. <a href="https://sdgs.un.org/goals/goal11" rel="noopener">BM Ekonomik ve Sosyal İşler Dairesi</a></li>
+</ul>
+      </section>
+
+      <section class="yontem-bolum" id="degisiklikler" aria-labelledby="degisiklikler-baslik">
+<h2 id="degisiklikler-baslik">Bu sayfada neler değişti?</h2>
+<ul><li><b>30 Aralık 2026:</b> Harita sayfasının yöntemi ve bütün kaynaklar buraya yazıldı. Öğrenci için gereken yer 1,2 metreden 1,35 metreye çıktı. Haritaya uzak yeşil alanları da katan ikinci bir sayım eklendi. Örnek sayılarla çalışan “İlçeni seç” sayfası kaldırıldı. Bornova'nın Egemenlik mahallesi de tarandı ve hesaba girdi. Yeşil alanın nüfusa nasıl dağıldığını gösteren bölüm eklendi.</li><li><b>3 Aralık 2026:</b> Sayfanın ilk hali yazıldı.</li></ul>
+      </section>
+
+      <p><a class="dugme dugme--cinar" href="../harita/">Haritaya dön</a></p>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="alt">
+    <div class="kap alt__ic">
+      <div class="alt__kimlik">
+        <p class="alt__ad">Yerin Var</p>
+        <p class="alt__aciklama">İzmir'de ücretsiz kamusal yeşil alana erişim ve dinlenme hakkı üzerine bir farkındalık kampanyası.</p>
+        <p class="alt__etiket">#YerinVar</p>
+      </div>
+      <nav class="alt__menu" aria-label="Alt menü">
+        <ul>
+          <li><a href="../neler-oldu/">Neler oldu?</a></li>
+          <li><a href="../hakkinda/">Hakkında</a></li>
+          <li><a href="../yontem/" aria-current="page">Yöntem ve kaynaklar</a></li>
+          <li><a href="../gizlilik/">Gizlilik</a></li>
+          <li><a href="../erisilebilirlik/">Erişilebilirlik</a></li>
+        </ul>
+      </nav>
+      
+    </div>
+  </footer>
+
+  <script src="../js/menu.js" defer></script>
+  <script type="module" src="../js/ruzgar.js"></script>
+  
+</body>
+</html>
