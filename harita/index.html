@@ -55,7 +55,7 @@
   <main id="icerik" tabindex="-1">
     <section data-ruzgar-dugme class="sahne-harita" data-sahne aria-label="Harita">
       <h1 class="gorunmez">İzmir'de bir ağacı kaç kişi paylaşıyor?</h1>
-      <svg class="hrt" data-harita role="img" aria-label="11 merkez ilçenin haritası. Aynı seçimleri yandaki listeden de yapabilirsin."></svg>
+      <svg class="hrt" data-harita role="img" aria-label="11 merkez ilçenin haritası. Aynı seçimleri bilgi bölümündeki listeden de yapabilirsin."></svg>
       <fieldset class="hrt-sayim" data-sayim hidden>
         <legend>Hangi yeşil alanlar sayılsın?</legend>
         <div class="hrt-sayim__sec">
@@ -68,10 +68,20 @@
         <p>Harita yükleniyor.</p>
         <noscript><p>Harita için tarayıcında JavaScript açık olmalı.</p></noscript>
       </aside>
+      <div class="hrt-yakin" data-yakin role="group" aria-label="Haritayı yakınlaştır" hidden>
+        <button type="button" data-sigdir aria-label="Haritayı ilk görünümüne getir" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        <button type="button" data-yakinlas="2" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button type="button" data-yakinlas="0.5" aria-label="Uzaklaştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      </div>
+      <div class="hrt-serit" data-serit hidden>
+        <button class="hrt-serit__geri" type="button" data-git="" hidden></button>
+        <button class="dugme dugme--kil" type="button" data-incele><b data-serit-ad></b><span>Detayları incele</span></button>
+      </div>
       <div class="hrt-ipucu" data-ipucu aria-hidden="true" hidden></div>
       <p class="gorunmez" role="status" data-durum></p>
     </section>
 
+    <div class="hrt-panel-yeri" data-panel-yeri></div>
     <div class="ayrinti" id="ayrinti" data-ayrinti></div>
 
   </main>

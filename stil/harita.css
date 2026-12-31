@@ -12,7 +12,8 @@
   background: #E3E9E2;
 }
 
-.hrt { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; --b: 1; }
+.hrt { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; --b: 1; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.hrt--surukle, .hrt--surukle * { cursor: grabbing !important; }
 
 /* --- Harita --- */
 
@@ -105,22 +106,43 @@
 .hrt-sayim input:focus-visible + span { outline: 3px solid var(--murekkep); outline-offset: 2px; }
 .hrt-sayim p { max-width: 21rem; margin: 0.5rem 0 0; padding: 0 0.25rem; font-size: 0.875rem; }
 
-/* --- Yan panel: telefonda altta, geniş ekranda sağda --- */
+/* --- Yakınlaştırma düğmeleri --- */
 
-.hrt-panel {
+.hrt-yakin {
   position: absolute;
-  left: 0.5rem;
   right: 0.5rem;
-  bottom: 0.5rem;
+  bottom: 4.25rem;
   z-index: 3;
-  max-height: 46svh;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 1rem 1.1rem 0;
+  display: grid;
+  overflow: hidden;
   background: var(--krem);
   border: 1px solid var(--cizgi);
   border-radius: var(--kose);
-  font-size: 0.9375rem;
+}
+.hrt-yakin button { display: grid; place-items: center; width: var(--dokunma); height: var(--dokunma); padding: 0; border: 0; background: none; color: var(--cinar); cursor: pointer; touch-action: manipulation; }
+/* Sığdırma düğmesi en üstte: belirince artı ve eksi yerinden oynamaz. */
+.hrt-yakin button:not([hidden]) + button { border-top: 1px solid var(--cizgi); }
+.hrt-yakin button:hover { background: var(--kum); }
+.hrt-yakin button:focus-visible { outline-offset: -4px; }
+.hrt-yakin svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* --- Dar ekranda haritanın altındaki küçük düğmeler --- */
+
+.hrt-serit { position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.75rem; z-index: 3; display: flex; justify-content: center; gap: 0.5rem; pointer-events: none; }
+.hrt-serit > * { pointer-events: auto; }
+.hrt-serit .dugme { min-width: 0; padding: 0.4rem 1.1rem; font-size: 0.9375rem; }
+.hrt-serit .dugme b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hrt-serit .dugme b:empty { display: none; }
+.hrt-serit .dugme b::after { content: ':'; }
+.hrt-serit .dugme span { flex: none; }
+.hrt-serit__geri { flex: none; min-height: var(--dokunma); padding: 0.4rem 0.9rem; border: 2px solid var(--cinar); border-radius: 999px; background: var(--krem); color: var(--cinar); font: 700 0.875rem/1.2 var(--govde); cursor: pointer; }
+
+/* --- Bilgi paneli: dar ekranda haritanın altında, geniş ekranda haritanın sağında --- */
+
+.hrt-panel {
+  padding: 1.5rem 1.1rem;
+  background: var(--krem);
+  font-size: 1rem;
   line-height: 1.4;
 }
 .hrt-panel p { margin: 0; }
@@ -400,7 +422,22 @@
 
 @media (min-width: 56rem) {
   .hrt-sayim { top: 5.75rem; left: 1rem; }
-  .hrt-panel { left: auto; right: 1rem; top: 5.75rem; bottom: auto; width: 23.5rem; max-height: calc(100% - 6.75rem); padding: 1.15rem 1.25rem 0; }
+  .hrt-serit { display: none; }
+  .hrt-yakin { left: 1rem; right: auto; bottom: 1rem; }
+  .hrt-panel {
+    position: absolute;
+    right: 1rem;
+    top: 5.75rem;
+    z-index: 3;
+    width: 23.5rem;
+    max-height: calc(100% - 6.75rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 1.15rem 1.25rem 0;
+    border: 1px solid var(--cizgi);
+    border-radius: var(--kose);
+    font-size: 0.9375rem;
+  }
   .hrt-panel__alt { margin-inline: -1.25rem; padding-inline: 1.25rem; }
 
   .ayrinti { padding-block: 4rem 6rem; }
@@ -409,6 +446,9 @@
   .makas ol { gap: 1rem; }
   .cubuklar button { grid-template-columns: 11rem 1fr 5rem; }
   .dizi { height: 20rem; }
+}
+@media (max-width: 55.99rem) {
+  .hrt-panel__alt { display: none; } /* ayrıntılar zaten hemen altında */
 }
 @media (min-width: 56rem) and (pointer: fine) {
   .hrt-liste button { min-height: 2.35rem; }

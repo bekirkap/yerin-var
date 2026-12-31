@@ -1,4 +1,6 @@
 // "Harita" sayfası: tam ekran harita, sağdaki bilgi paneli, aşağıdaki ayrıntılar.
+// Dar ekranda panel haritanın üstünde değil altındadır; haritada yalnız "Detayları incele" düğmesi kalır.
+// Harita sürüklenir ve yakınlaştırılır: parmakla, fareyle, düğmelerle (aşağıda "Elle gezinme").
 //
 // Adres seçimi taşır: #konak (ilçe), #konak/alsancak (mahalle). Geri tuşu çalışır.
 // Haritadaki her seçim paneldeki listeden de yapılabilir (klavye ve ekran okuyucu için).
@@ -20,10 +22,15 @@ const ipucu = bul('ipucu');
 const durum = bul('durum');
 const ayrinti = bul('ayrinti');
 const sayim = bul('sayim');
+const yakin = bul('yakin');
+const serit = bul('serit');
 const ust = document.querySelector('.ust');
 
 const genis = window.matchMedia('(min-width: 56rem)');
 const azalt = window.matchMedia('(prefers-reduced-motion: reduce)');
+// Panel geniş ekranda haritanın üstünde, dar ekranda haritanın altında durur.
+const paneliYerlestir = () => (genis.matches ? sayim.after(panel) : bul('panel-yeri').append(panel));
+paneliYerlestir();
 const hareketsiz = () => azalt.matches || document.documentElement.classList.contains('ruzgar-durdu');
 
 const ondalik = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
@@ -82,7 +89,7 @@ function kameraHesapla([x0, y0, x1, y1], doluluk = 0.92) {
   const q = sayim.getBoundingClientRect();
   const [kutuSag, kutuAlt] = [q.right - s.left + 8, q.bottom - s.top + 8];
   const sagPay = genis.matches ? s.right - p.left : 0;
-  const altPay = genis.matches ? 16 : s.bottom - p.top;
+  const altPay = genis.matches ? 16 : s.bottom - serit.getBoundingClientRect().top + 8;
   const yerlestir = (solPay, ustPay) => {
     const en = Math.max(80, s.width - sagPay - solPay);
     const boy = Math.max(80, s.height - ustPay - altPay);
@@ -120,8 +127,13 @@ function hedefKutu() {
 }
 
 function git(aninda = false) {
-  const h = kameraHesapla(...hedefKutu());
+  elleGezildi(false);
+  ucur(kameraHesapla(...hedefKutu()), aninda);
+}
+
+function ucur(h, aninda = false, sure = 1100) {
   cancelAnimationFrame(kare);
+  bekleyenKamera = null;
   etiketleriSec(h.birim);
   cevreAdlariniSec(h);
   if (aninda || !kamera || hareketsiz()) {
@@ -130,7 +142,6 @@ function git(aninda = false) {
   }
   const b = kamera;
   const basla = performance.now();
-  const sure = 1100;
   const orta = (k) => [k.x + (k.en * k.birim) / 2, k.y + (k.boy * k.birim) / 2];
   const [bx, by] = orta(b);
   const [hx, hy] = orta(h);
@@ -149,6 +160,154 @@ function git(aninda = false) {
     kare = requestAnimationFrame(adim);
   };
   kare = requestAnimationFrame(adim);
+}
+
+// --- Elle gezinme ---------------------------------------------------------------------------
+// Tek parmak ya da fare sürükler, iki parmak yakınlaştırır. Bilgisayarda fare tekerleği sayfayı kaydırmaya
+// devam eder; Ctrl/⌘ ile tekerlek ya da dokunmatik yüzeyde iki parmak haritayı yakınlaştırır.
+const EN_YAKIN = 40; // bütün haritanın sığdığı ölçeğe göre en çok yakınlaşma
+let gezildi = false;
+let etiketBirimi = 0;
+
+function elleGezildi(deger) {
+  gezildi = deger;
+  yakin.querySelector('[data-sigdir]').hidden = !deger;
+}
+
+// Ölçek ve merkez sınırda tutulur: harita ekrandan tümüyle çıkamaz.
+function sinirla(k) {
+  const [x0, y0, x1, y1] = ozet.kutu;
+  const [en, boy] = [(k.en * k.birim) / 2, (k.boy * k.birim) / 2];
+  const arasi = (v, a, b) => Math.min(b, Math.max(a, v));
+  return { ...k, x: arasi(k.x + en, x0, x1) - en, y: arasi(k.y + boy, y0, y1) - boy };
+}
+function birimSinirla(birim) {
+  const enUzak = kameraHesapla(ozet.kutu, 0.94).birim;
+  return Math.min(enUzak, Math.max(enUzak / EN_YAKIN, birim));
+}
+// (px, py): ekranda yerinde kalan nokta, haritanın sol üst köşesine göre piksel.
+function yakinlasmis(k, birim, px, py) {
+  return sinirla({ ...k, birim, x: k.x + px * (k.birim - birim), y: k.y + py * (k.birim - birim) });
+}
+
+function etiketleriYenile() {
+  etiketBirimi = kamera.birim;
+  etiketleriSec(kamera.birim);
+  cevreAdlariniSec(kamera);
+}
+// Bir karede birden çok parmak olayı gelebilir; harita karede bir kez çizilir.
+let bekleyenKamera = null;
+function elleUygula(k) {
+  if (!gezildi) elleGezildi(true);
+  if (!bekleyenKamera) {
+    cancelAnimationFrame(kare);
+    kare = requestAnimationFrame(() => {
+      const yeni = bekleyenKamera;
+      bekleyenKamera = null;
+      kamerayiUygula(yeni);
+      if (Math.abs(Math.log(yeni.birim / etiketBirimi)) > 0.12) etiketleriYenile();
+    });
+  }
+  bekleyenKamera = k;
+}
+function elleBitir() {
+  if (bekleyenKamera) {
+    cancelAnimationFrame(kare);
+    kamerayiUygula(bekleyenKamera);
+    bekleyenKamera = null;
+  }
+  etiketleriYenile();
+}
+
+function gezinmeyiKur() {
+  const parmaklar = new Map();
+  let bas = null; // hareketin başındaki kamera ve parmakların ortası, arası
+  let surukleniyor = false;
+  const olcu = () => {
+    const s = svg.getBoundingClientRect();
+    const [a, b = a] = [...parmaklar.values()];
+    return { x: (a.x + b.x) / 2 - s.left, y: (a.y + b.y) / 2 - s.top, ara: Math.hypot(a.x - b.x, a.y - b.y) };
+  };
+  const basla = () => {
+    elleBitir();
+    bas = { ...olcu(), kamera };
+  };
+
+  svg.addEventListener('pointerdown', (olay) => {
+    if (!kamera || (olay.pointerType === 'mouse' && olay.button !== 0) || parmaklar.size === 2) return;
+    if (!parmaklar.size) surukleniyor = false;
+    cancelAnimationFrame(kare); // süren uçuş durur
+    parmaklar.set(olay.pointerId, { x: olay.clientX, y: olay.clientY });
+    basla();
+  });
+  svg.addEventListener('pointermove', (olay) => {
+    if (!parmaklar.has(olay.pointerId)) return;
+    parmaklar.set(olay.pointerId, { x: olay.clientX, y: olay.clientY });
+    const o = olcu();
+    if (!surukleniyor) {
+      // Küçük titreme dokunuş sayılır; yoksa yer seçmek zorlaşır.
+      if (parmaklar.size < 2 && Math.hypot(o.x - bas.x, o.y - bas.y) < (olay.pointerType === 'mouse' ? 4 : 9)) return;
+      surukleniyor = true;
+      svg.classList.add('hrt--surukle');
+      for (const id of parmaklar.keys()) svg.setPointerCapture(id);
+    }
+    const k = bas.kamera;
+    const birim = parmaklar.size === 2 && bas.ara > 0 ? birimSinirla((k.birim * bas.ara) / Math.max(1, o.ara)) : k.birim;
+    elleUygula(sinirla({ ...k, birim, x: k.x + bas.x * k.birim - o.x * birim, y: k.y + bas.y * k.birim - o.y * birim }));
+  });
+  const birak = (olay) => {
+    if (!parmaklar.delete(olay.pointerId)) return;
+    if (parmaklar.size) basla(); // iki parmaktan biri kalktı: öbürüyle sürüklemeye devam
+    else {
+      elleBitir();
+      svg.classList.remove('hrt--surukle');
+    }
+  };
+  for (const ad of ['pointerup', 'pointercancel']) window.addEventListener(ad, birak);
+  // Sürüklemenin sonundaki tıklama yer seçmez.
+  svg.addEventListener('click', (olay) => {
+    if (surukleniyor) olay.stopImmediatePropagation();
+    surukleniyor = false;
+  }, true);
+
+  let tekerSonu = 0;
+  svg.addEventListener('wheel', (olay) => {
+    if (!olay.ctrlKey && !olay.metaKey) return;
+    olay.preventDefault();
+    const s = svg.getBoundingClientRect();
+    const k = bekleyenKamera || kamera;
+    const delta = olay.deltaMode === 1 ? olay.deltaY * 16 : olay.deltaY;
+    const carpan = Math.exp(Math.max(-0.4, Math.min(0.4, delta * 0.01)));
+    elleUygula(yakinlasmis(k, birimSinirla(k.birim * carpan), olay.clientX - s.left, olay.clientY - s.top));
+    clearTimeout(tekerSonu);
+    tekerSonu = setTimeout(elleBitir, 160);
+  }, { passive: false });
+  // Safari'de dokunmatik yüzey hareketi sayfanın tamamını büyütmesin.
+  for (const ad of ['gesturestart', 'gesturechange']) svg.addEventListener(ad, (olay) => olay.preventDefault());
+
+  // Düğmeler, haritanın açıkta kalan bölümünün ortasına göre çalışır.
+  let hedef = null;
+  let hedefSonu = 0;
+  yakin.addEventListener('click', (olay) => {
+    const d = olay.target.closest('button');
+    if (!d) return;
+    if (d.dataset.sigdir != null) {
+      hedef = null;
+      yakin.querySelector('[data-yakinlas]').focus({ preventScroll: true });
+      git();
+      return;
+    }
+    // Art arda basınca yarıda kalan uçuşun hedefinden devam edilir.
+    const k = hedef && performance.now() < hedefSonu ? hedef : kamera;
+    const ust = sahne.getBoundingClientRect().top;
+    const [px, py] = genis.matches
+      ? [panel.getBoundingClientRect().left / 2, k.boy / 2]
+      : [k.en / 2, (sayim.getBoundingClientRect().bottom + serit.getBoundingClientRect().top) / 2 - ust];
+    hedef = yakinlasmis(k, birimSinirla(k.birim / Number(d.dataset.yakinlas)), px, py);
+    hedefSonu = performance.now() + 300;
+    elleGezildi(true);
+    ucur(hedef, false, 300);
+  });
 }
 
 // --- Harita çizimi ------------------------------------------------------------------------
@@ -245,7 +404,7 @@ function etiketleriSec(birim) {
 // Komşu ilçe adı ekrana tam sığmıyorsa ya da üst bölümün, panelin, sol üst kutunun altında kalıyorsa yazılmaz.
 function cevreAdlariniSec(k) {
   const s = sahne.getBoundingClientRect();
-  const ortenler = [ust, panel, sayim].map((o) => o.getBoundingClientRect());
+  const ortenler = [ust, panel, sayim, serit, yakin].map((o) => o.getBoundingClientRect());
   for (const e of svg.querySelectorAll('.hrt__cevre text')) {
     const x = s.left + (e.getAttribute('x') - k.x) / k.birim;
     const y = s.top + (e.getAttribute('y') - k.y) / k.birim;
@@ -680,12 +839,28 @@ function panelYaz() {
   return m ? panelMahalle(i, m) : i ? panelIlce(i) : panelGenel();
 }
 
+// Dar ekranda haritanın altındaki düğmeler: bir üst yere dönüş ve ayrıntılara geçiş.
+function seridiYaz(i, m) {
+  const geri = serit.querySelector('[data-git]');
+  geri.hidden = !i;
+  geri.dataset.git = m ? i.id : '';
+  geri.textContent = `← ${m ? i.ad : 'Bütün ilçeler'}`;
+  bul('serit-ad').textContent = (m || i)?.ad ?? '';
+}
+
 // --- Seçim -------------------------------------------------------------------------------------
 let istek = 0;
 let sonTiklanan = null;
 function ayrintiyaGit() {
   ayrinti.scrollIntoView({ behavior: hareketsiz() ? 'auto' : 'smooth' });
   document.getElementById('ayrinti-baslik').focus({ preventScroll: true });
+}
+// Dar ekranda bilgiler haritanın hemen altında başlar.
+function paneleGit() {
+  panel.scrollIntoView({ behavior: hareketsiz() ? 'auto' : 'smooth' });
+  const h = panel.querySelector('h2');
+  h.tabIndex = -1;
+  h.focus({ preventScroll: true });
 }
 async function adrestenOku({ ilk = false } = {}) {
   const ben = ++istek;
@@ -708,13 +883,16 @@ async function adrestenOku({ ilk = false } = {}) {
   const odak = panel.contains(document.activeElement);
   panel.innerHTML = panelYaz();
   panel.scrollTop = 0;
+  seridiYaz(i, m);
   mahalleleriCiz();
   git(ilk);
   const asagida = ayrinti.contains(sonTiklanan);
+  const panelden = odak && !genis.matches && panel.getBoundingClientRect().top < 0;
   sonTiklanan = null;
   ayrintiYaz();
   // Ayrıntıların içinden seçildiyse yeni yerin ayrıntısı baştan gösterilir.
   if (asagida) ayrintiyaGit();
+  else if (panelden) panel.scrollIntoView();
   if (odak) panel.querySelector('h2[tabindex], button')?.focus({ preventScroll: true });
   const yer = m || i;
   if (yer && !ilk) durum.textContent = `${yer.ad} seçildi. ${yer.durum === 'dis' ? 'Bu mahalleyi taramadık.' : agacBasinaKisi(yer.kb) == null ? 'Sınırları içinde park bulamadık.' : `Bir ağacı ${kisiYazi(yer.kb)} paylaşıyor.`}`;
@@ -746,6 +924,11 @@ function ipucuGoster(olay, o, ilceId, yalnizAd = false) {
 }
 
 function olaylariKur() {
+  gezinmeyiKur();
+  genis.addEventListener('change', () => {
+    paneliYerlestir();
+    git(true);
+  });
   svg.addEventListener('click', (olay) => {
     const { ilce, mahalle } = olay.target.dataset;
     if (mahalle) {
@@ -754,6 +937,10 @@ function olaylariKur() {
     else sec(secim.mahalle ? secim.ilce : '');
   });
   svg.addEventListener('pointermove', (olay) => {
+    if (svg.classList.contains('hrt--surukle')) {
+      ipucu.hidden = true;
+      return;
+    }
     const { ilce, mahalle } = olay.target.dataset;
     const m = mahalle && ilceVerisi.get(secim.ilce).mahalleler.find((x) => x.id === mahalle);
     if (m) ipucuGoster(olay, m, secim.ilce, true);
@@ -777,7 +964,7 @@ function olaylariKur() {
       ayrinti.querySelector('[data-uclu]').innerHTML = kisiMetni() + ucSahne(sonYer);
       durum.textContent = `${d.querySelector('b').textContent} seçildi. Karşılaştırma değişti.`;
     } else if (d.dataset.git != null) sec(d.dataset.git);
-    else if (d.dataset.incele != null) ayrintiyaGit();
+    else if (d.dataset.incele != null) serit.contains(d) ? paneleGit() : ayrintiyaGit();
     else if (d.dataset.yukari != null) window.scrollTo({ top: 0, behavior: hareketsiz() ? 'auto' : 'smooth' });
   });
   sayim.addEventListener('change', (olay) => {
@@ -789,7 +976,8 @@ function olaylariKur() {
     panel.innerHTML = panelYaz();
     panel.scrollTop = kaydirma;
     ayrintiYaz();
-    git();
+    if (gezildi) etiketleriYenile(); // elle açılan görünüm bozulmaz
+    else git();
     durum.textContent = ikincil ? 'Uzak yeşil alanlar da sayılıyor. Harita ve sıralama değişti.' : 'Yalnız parklar sayılıyor. Harita ve sıralama değişti.';
   });
   panel.addEventListener('change', (olay) => {
@@ -813,7 +1001,7 @@ try {
   cevre = await veriyiYukle(new URL('cevre.json', VERI)).catch(() => null);
   sahne.classList.toggle('sahne-harita--cevreli', Boolean(cevre));
   gorunumuKur();
-  sayim.hidden = false;
+  for (const o of [sayim, yakin, serit]) o.hidden = false;
   haritayiKur();
   olaylariKur();
   await adrestenOku({ ilk: true });
