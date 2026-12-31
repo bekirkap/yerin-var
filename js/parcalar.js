@@ -685,7 +685,7 @@ export function bucaHaritasi(veri) {
   const mahalle = veri.mahalle
     .map((m) => `<path class="buca__mahalle" d="${m.d}" fill="none" stroke="${RENK.murekkep}" stroke-width="1" stroke-dasharray="1.5 3.5" stroke-linecap="round" stroke-linejoin="round"><title>${m.ad}</title></path>`)
     .join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Buca haritası: park çizimleri ve sınıfları (ön sonuç). Ayrıntı için aşağıdaki açıklama listesine bak." focusable="false">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Buca haritası: park çizimleri ve sınıfları. Ayrıntı için aşağıdaki açıklama listesine bak." focusable="false">
     <path class="buca__il" d="${veri.ilceSiniri}" fill="${RENK.krem}" stroke="${RENK.murekkep}" stroke-width="1.6" stroke-linejoin="round"/>
     <path class="buca__kat buca__kat--o" style="--s:1" d="${K.o}" fill="${RENK.golge}" fill-opacity="0.45" stroke="${RENK.cinar}" stroke-width="1" stroke-dasharray="6 3.5" fill-rule="evenodd"/>
     <path class="buca__kat buca__kat--g" style="--s:2" d="${K.g}" fill="${RENK.beton}" fill-opacity="0.7" stroke="${RENK.murekkep}" stroke-width="1" fill-rule="evenodd"/>

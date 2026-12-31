@@ -69,7 +69,7 @@ function kur() {
     document.querySelector('[data-tesekkur-deneme]').hidden = Boolean(adres);
     document.querySelector('[data-geri-cekme]').textContent = eposta
       ? `Geri çekmek için kodu ${eposta} adresine yazman yeterli.`
-      : 'Geri çekmek için yazacağın adres yakında burada olacak.';
+      : 'Hikâyeni geri çekmek için bu kod gerekir; onu sakla.';
     if (hikaye.yayinIzni === 'İsimsiz yayımlanabilir') {
       document.querySelector('[data-onizleme-alani]').hidden = false;
       document.querySelector('[data-onizleme]').innerHTML = hikayeSatiri(
