@@ -1,5 +1,6 @@
 /* Sayfanın arkasında duran çizim: ana sayfada kayan park, Hikâyeler'de yaprak gölgesi,
-   Hikâyeni paylaş'ta bank ve konuşma balonları, Mola rehberi'nde yukarıdan görünen çimen.
+   Hikâyeni paylaş'ta bank ve konuşma balonları, Mola rehberi'nde yukarıdan görünen çimen,
+   Neden?'de ağacın kökleri ve belgeler.
    Çizimler js/arka-cizim.js, kaydırma js/arka-plan.js içinde. */
 
 .arka { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -7,7 +8,7 @@
 .arka svg { display: block; width: 100%; max-width: none; }
 .arka .arka__genis { display: none; }
 
-.arka--park svg, .arka--cimen svg { height: max(230vh, 143vw); }
+.arka--park svg, .arka--cimen svg, .arka--kokler svg { height: max(230vh, 143vw); }
 .arka--golge { color: var(--cinar); }
 .arka--golge svg { height: max(150vh, 94vw); opacity: 0.13; filter: blur(3px); }
 
@@ -31,5 +32,10 @@
   .arka--sohbet .arka__genis { display: none; }
   .arka--sohbet .arka__dar { display: block; }
 }
+
+/* Neden?: belge satırlarının zemini kalkar, aralarında ince çizgi kalır.
+   Son bölümün kendi park çizimi var; orada zemin kapalıdır. */
+.arka--kokler ~ .belgeler .hak { background: none; border-top: 1px solid #D3C7AD; }
+.arka--kokler ~ .devam { background: var(--krem); }
 
 @media print { .arka { display: none; } }

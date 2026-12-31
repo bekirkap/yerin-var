@@ -1,5 +1,5 @@
 // Sayfanın arkasında duran çizimler: kayan park (ana sayfa), yaprak gölgesi (Hikâyeler),
-// sohbet (Hikâyeni paylaş) ve çimen (Mola rehberi).
+// sohbet (Hikâyeni paylaş), çimen (Mola rehberi) ve kökler (Neden?).
 // Üretim betiği (kur.mjs) SVG'yi sayfaya yazar; kaydırma hareketi arka-plan.js, yerleşim arka-plan.css içinde.
 //
 // Kurallar:
@@ -180,4 +180,78 @@ export function arkaCimen() {
       seksek(90, 1450, 38, -12) + ortu(320, 1330, 104, 18) + top(240, 1400, 15) + ip(300, 1640, 0.75, 20) + top(120, 1780, 15) +
       [[-8, 260, 62, 1], [400, 130, 68, 1], [402, 800, 64, 2], [-10, 1080, 64, 2], [400, 1520, 70, 3], [-6, 1700, 68, 3]].map(tac).join(''))
   );
+}
+
+// Neden?: hakkın kökleri. Üstte büyük bir çınar; aşağı indikçe toprağın altında kökler,
+// köklerin arasında belgeler ve açık kitaplar.
+export function arkaKokler() {
+  const R = { toprak: '#EFE6D3', derin: '#EADFC8', kok: '#D8CAAE', govde: '#CFCAB7', kagit: '#FAF7F0', cizgi: '#D9D3C3', muhur: '#E6C3AC', tas: '#DDD2BB' };
+  const kagit = ([x, y, k, aci]) =>
+    `<g transform="translate(${x} ${y}) rotate(${aci}) scale(${k})"><path d="M-54-70H34L58-46V74H-54Z" fill="#DDD1B8" transform="translate(5 6)"/><path d="M-54-70H34L58-46V74H-54Z" fill="${R.kagit}"/><path d="M34-70V-46H58Z" fill="${R.cizgi}"/><g fill="${R.cizgi}"><rect x="-38" y="-46" width="54" height="9" rx="4.5"/>${[-22, -7, 8, 23].map((d, i) => `<rect x="-38" y="${d}" width="${i === 3 ? 48 : 78}" height="6" rx="3"/>`).join('')}</g><circle cx="32" cy="48" r="13" fill="${R.muhur}"/><path d="M25 58l-3 18 10-6 10 6-3-18Z" fill="${R.muhur}"/></g>`;
+  const kitap = ([x, y, k, aci]) => {
+    const satir = [-26, -12, 2, 16].map((d) => `<path d="M-74 ${d + 6}Q-42 ${d - 6}-12 ${d + 4}M12 ${d + 4}Q42 ${d - 6} 74 ${d + 6}"/>`).join('');
+    return `<g transform="translate(${x} ${y}) rotate(${aci}) scale(${k})"><path d="M-96-36Q-46-62 0-38Q46-62 96-36V48Q46 24 0 48Q-46 24-96 48Z" fill="#D5C7AA" transform="translate(0 7)"/><path d="M-90-40Q-44-62 0-38V42Q-44 20-90 40Z" fill="${R.kagit}"/><path d="M90-40Q44-62 0-38V42Q44 20 90 40Z" fill="#F5F0E5"/><g fill="none" stroke="${R.cizgi}" stroke-width="6" stroke-linecap="round">${satir}</g></g>`;
+  };
+  // Kök: verilen noktalardan geçen, ucuna doğru incelen tek parça şekil.
+  const kok = ([kalin, ince, ...n]) => {
+    const orta = [];
+    for (let i = 0; i < n.length - 1; i++) {
+      const [a, b, c, d] = [n[Math.max(0, i - 1)], n[i], n[i + 1], n[Math.min(n.length - 1, i + 2)]];
+      for (let t = 0; t < 1; t += 0.125) {
+        orta.push([0, 1].map((e) => 0.5 * (2 * b[e] + (c[e] - a[e]) * t + (2 * a[e] - 5 * b[e] + 4 * c[e] - d[e]) * t * t + (3 * b[e] - a[e] - 3 * c[e] + d[e]) * t ** 3)));
+      }
+    }
+    orta.push(n[n.length - 1]);
+    const yan = (yon) => orta.map(([x, y], i) => {
+      const [x1, y1] = orta[Math.max(0, i - 1)];
+      const [x2, y2] = orta[Math.min(orta.length - 1, i + 1)];
+      const boy = Math.hypot(x2 - x1, y2 - y1) || 1;
+      const en = ((kalin + (ince - kalin) * (i / (orta.length - 1)) ** 0.8) / 2) * yon;
+      return `${(x - ((y2 - y1) / boy) * en).toFixed(1)} ${(y + ((x2 - x1) / boy) * en).toFixed(1)}`;
+    });
+    return `M${yan(1).join('L')}L${yan(-1).reverse().join('L')}Z`;
+  };
+  const kokler = (liste) => `<g fill="${R.kok}" stroke="${R.kok}" stroke-width="2" stroke-linejoin="round">${liste.map((k) => `<path d="${kok(k)}"/>`).join('')}</g>`;
+  const daireler = (liste, renk) => `<g fill="${renk}">${liste.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+  const taslar = (liste) => liste.map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.7}" fill="${R.tas}"/>`).join('');
+  const [koyu, acik] = ARKA_RENK.agaclar[0];
+
+  const genis = svg('arka__genis', 1440, 2070, `
+    <path fill="${R.govde}" d="M1290 860C1322 700 1326 470 1312 240L1384 240C1376 470 1390 700 1440 830V900H1270Z"/>
+    <path fill="none" stroke="${R.govde}" stroke-width="30" stroke-linecap="round" d="M1330 400C1290 320 1240 290 1200 250M1364 390C1390 330 1420 300 1460 280"/>
+    ${daireler([[1330, 90, 210], [1130, 40, 150], [1450, 230, 130], [1200, 170, 120], [980, -20, 110]], koyu)}
+    ${daireler([[1250, 40, 90], [1390, 130, 80], [1110, 60, 66], [1190, 190, 56], [1000, -10, 58]], acik)}
+    <path fill="${ARKA_RENK.yakinCim}" d="M0 850C300 800 620 872 900 836S1290 812 1440 850V930H0Z"/>
+    <path fill="${R.toprak}" d="M0 884C300 842 620 908 900 872S1290 850 1440 884V2070H0Z"/>
+    <path fill="${R.derin}" d="M0 1500C360 1440 700 1540 1010 1480S1330 1470 1440 1500V2070H0Z"/>
+    ${kokler([
+      [74, 5, [1375, 850], [1330, 960], [1200, 1022], [1010, 1072], [800, 1096], [600, 1160], [400, 1178], [210, 1222], [50, 1300]],
+      [26, 4, [840, 1090], [740, 1190], [650, 1290], [590, 1380], [490, 1450]],
+      [18, 4, [560, 1166], [450, 1110], [340, 1080], [240, 1030]],
+      [78, 6, [1395, 850], [1400, 1000], [1360, 1160], [1290, 1330], [1210, 1470], [1100, 1620], [1010, 1750], [880, 1870], [750, 2050]],
+      [32, 4, [1245, 1415], [1100, 1446], [960, 1462], [800, 1482], [640, 1540], [450, 1566], [230, 1650]],
+      [28, 6, [1320, 1265], [1376, 1390], [1450, 1520]],
+      [24, 4, [1120, 1596], [1230, 1690], [1330, 1780], [1450, 1900]],
+    ])}
+    ${taslar([[180, 1080, 16], [560, 1010, 12], [980, 1220, 18], [90, 1470, 20], [700, 1650, 16], [380, 1810, 22], [1200, 1920, 18], [1010, 1000, 10]])}
+    ${[[1376, 1210, 0.9, 10], [14, 1130, 0.9, -12], [1150, 1290, 0.8, -8], [22, 1770, 1, 9], [1376, 1640, 0.95, -9], [640, 1850, 0.9, 12]].map(kagit).join('')}
+    ${[[1080, 1530, 0.8, -7], [1210, 1880, 0.95, 6], [330, 1960, 0.95, -6]].map(kitap).join('')}`);
+
+  const dar = svg('arka__dar', 390, 1940, `
+    <path fill="${R.govde}" d="M362 830C378 640 378 400 374 160H410V850H356Z"/>
+    ${daireler([[376, 90, 84], [306, 60, 54], [404, 170, 54]], koyu)}${daireler([[354, 80, 36], [298, 62, 24], [394, 150, 26]], acik)}
+    <path fill="${ARKA_RENK.yakinCim}" d="M0 806C110 782 230 822 390 800V860H0Z"/>
+    <path fill="${R.toprak}" d="M0 826C110 804 230 842 390 820V1940H0Z"/>
+    <path fill="${R.derin}" d="M0 1430C130 1400 250 1450 390 1420V1940H0Z"/>
+    ${kokler([
+      [28, 3, [384, 806], [366, 872], [310, 916], [230, 950], [150, 968], [70, 1010], [-10, 1062]],
+      [28, 3, [392, 806], [384, 940], [352, 1090], [318, 1230], [262, 1330], [222, 1450], [140, 1600]],
+      [10, 3, [334, 1170], [250, 1206], [150, 1246], [50, 1240]],
+      [10, 3, [364, 1040], [376, 1130], [402, 1220]],
+      [9, 3, [240, 1396], [300, 1470], [400, 1540]],
+    ])}
+    ${taslar([[60, 900, 8], [200, 1080, 9], [330, 1330, 9], [70, 1420, 10], [220, 1700, 10]])}
+    ${[[384, 1020, 0.42, 10], [2, 1130, 0.42, -12], [388, 1420, 0.44, -9], [4, 1660, 0.44, 9]].map(kagit).join('')}
+    ${[[8, 1360, 0.36, -7], [372, 1740, 0.4, 6]].map(kitap).join('')}`);
+  return genis + dar;
 }
