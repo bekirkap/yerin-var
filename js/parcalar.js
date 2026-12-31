@@ -331,7 +331,7 @@ export function rehberCizimleri({ etiket = '' } = {}) {
       ${yerlestir(cali(), 60, Z + 12, 1)}${yerlestir(agac(), 190, Z + 18, 0.88)}${yerlestir(bank(), 365, Z + 24, 1.25)}`),
     otur: sahne('Ağacın yanındaki bankta tek başına oturan biri.', `
       ${yerlestir(agac(), 390, Z + 14, 0.78)}${yerlestir(bank(), 190, Z + 34, 1.75)}${yerlestir(oturanFigur({ kim: 'ogrenciKiz' }), 160, Z + 34, 1.7)}`),
-    paylas: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" role="img" aria-label="Telefon ekranında, bankta oturan birinin göründüğü bir mola paylaşımı.">
+    paylas: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" role="img" aria-label="Telefon ekranında, bankta oturan birinin göründüğü bir paylaşım.">
     <rect fill="${RENK.kum}" width="500" height="400"/><svg x="134" y="12" width="232" height="376" viewBox="0 0 260 420">${molaPaylasimi({ etiket })}</svg></svg>`,
     birlikte: sahne('Bankta yan yana oturan iki kişi.', `
       ${yerlestir(agac(), 100, Z + 14, 0.78)}${yerlestir(cali(), 460, Z + 12, 0.9, true)}${yerlestir(bank(), 300, Z + 34, 1.75)}${yerlestir(oturanFigur({ kim: 'nine', kolUzanmis: false, sallar: true }), 262, Z + 34, 1.7)}${yerlestir(oturanFigur({ kim: 'dede', ust: '#7F9DB3', kolUzanmis: false }), 340, Z + 34, 1.7)}`),

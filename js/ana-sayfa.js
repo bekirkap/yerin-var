@@ -35,7 +35,7 @@ function molaSayaci() {
     dugme.textContent = 'Durdur';
     sayac.textContent = `Nefes al · ${SURE} saniye`;
     bolum.classList.add('mola--calisiyor');
-    duyuru.textContent = 'Bir dakikalık mola başladı.';
+    duyuru.textContent = 'Bir dakika başladı.';
     zamanlayici = setInterval(() => {
       const kalan = Math.ceil((bitis - Date.now()) / 1000);
       if (kalan <= 0) bitir('Bir dakika doldu.');

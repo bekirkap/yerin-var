@@ -440,6 +440,16 @@ function kisiMetni() {
   return `<p>${k.cumle} Bunun için yaklaşık ${alanKare(k)} gerekiyor: çizimdeki kesik çizgi. Yeşil kare, herkes aynı anda dışarı çıksa bir kişiye düşen yer. ${atif('kisiler', 'Bu ölçüler nereden?')}</p>`;
 }
 
+// Yer yetmeyen ilçe ve mahallede hikâye daveti. Form, adresin sonundaki yeri kendiliğinden seçer.
+function hikayeDaveti(yer) {
+  if (yer.tur === 'genel' || KISILER.every((k) => yeter(k, yer.kb))) return '';
+  const secilen = yer.tur === 'mahalle' ? [yer.ilce.ad, yer.ad] : [yer.ad];
+  return `<div class="davet">
+      <p><b>${kacis(yer.ad)} senin ${yer.tur === 'mahalle' ? 'mahallen' : 'ilçen'} mi?</b> Dinlenecek, oynayacak yer bulmak nasıl, senden duymak istiyoruz.</p>
+      <a class="dugme dugme--cinar" href="../hikayeni-paylas/#${secilen.map(encodeURIComponent).join('/')}">Burayı anlat</a>
+    </div>`;
+}
+
 function bolumKisiler(yer) {
   const etiketSatiri = `<p class="etiket">${kacis(yer.ustAd)}${ikincil ? ' · uzak yeşil alanlar da sayıldı' : ''}</p>`;
   if (yer.durum === 'dis') {
@@ -462,6 +472,7 @@ function bolumKisiler(yer) {
     ${kisiKartlari(yer)}
     <div data-uclu>${kisiMetni()}${ucSahne(yer)}</div>
     <p class="kucuk-not">Kişiler temsili; ilçelerde kaç çocuk, yaşlı ya da engelli yaşadığına bakmadık. ${yer.tur === 'mahalle' ? 'En büyük karelerin kenarları çizime sığmıyor.' : ''}</p>
+    ${hikayeDaveti(yer)}
   </section>`;
 }
 

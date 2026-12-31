@@ -3,7 +3,7 @@
   "hikayeler": [
     { "temsili": true, "ilce": "Bornova", "mahalle": "Kazımdirik", "tanim": "Üniversite öğrencisi", "alinti": "İki ders arasında eve gidip dönmeye vaktim yok. Bir saat bankta oturuyorum. Günün en sessiz saati o." },
     { "temsili": true, "ilce": "Karabağlar", "mahalle": "Uğur Mumcu", "tanim": "Emekli", "alinti": "Pazardan dönerken soluklanacak bir yer arıyorum. Çoğu gün apartmanın basamağına oturuyorum. Bir ağaç, bir bank yeterdi." },
-    { "temsili": true, "ilce": "Buca", "mahalle": "Göksu", "tanim": "Bir çocuğun annesi", "alinti": "Okul çıkışı parka uğramadan eve girmiyoruz. O koşuyor, ben oturuyorum. İkimiz de dinlenmiş oluyoruz." },
+    { "temsili": true, "ilce": "Buca", "mahalle": "Göksu", "tanim": "İlkokul öğrencisi", "alinti": "Okuldan çıkınca parka gidiyoruz. Önce ip atlıyorum, sonra arkadaşlarımla saklambaç oynuyoruz. Ağaç azsa saklanacak yer de az oluyor." },
     { "temsili": true, "ilce": "Konak", "mahalle": "Çankaya", "tanim": "Ofis çalışanı", "alinti": "Öğle aram yarım saat. On dakikası yeşil bir yer bulmaya gidiyor. Kalan yirmi dakika bana iyi geliyor." },
     { "temsili": true, "ilce": "Karşıyaka", "mahalle": "Yalı", "tanim": "Tekerlekli sandalye kullanıyor", "alinti": "Bir yere gitmeden önce hep aynı şeyi düşünüyorum: Yolu düz mü, gölgede bana yer var mı? İkisi de varsa orada saatlerce kalırım." }
   ]

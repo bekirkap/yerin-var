@@ -100,7 +100,19 @@ async function mahalleSecimi() {
   };
   ilce.addEventListener('change', doldur);
   adlar = await veriyiYukle(formEl.dataset.mahalleler).catch(() => ({}));
+  // Haritadaki "Burayı anlat" düğmesinden gelindiyse yer seçili açılır: #ilçe/mahalle
+  let gelen = [];
+  try {
+    gelen = location.hash.slice(1).split('/').map(decodeURIComponent);
+  } catch {
+    // Bozuk adres: form boş açılır.
+  }
+  const secili = adlar[gelen[0]] && !ilce.value;
+  if (secili) ilce.value = gelen[0];
+  const onceki = mahalle.value;
   doldur();
+  if (secili && adlar[gelen[0]].includes(gelen[1])) mahalle.value = gelen[1];
+  else if (onceki) mahalle.value = onceki;
 }
 
 function fotografSecimi() {

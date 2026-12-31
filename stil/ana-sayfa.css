@@ -15,6 +15,20 @@
 }
 .mesaj .dugme { margin-top: 0.5rem; }
 
+/* --- 1. Açılıştaki veri cümlesi --- */
+
+.acilis__veri { max-width: 32rem; padding-left: 0.9rem; border-left: 4px solid var(--cinar); font-weight: 600; font-size: 1.125rem; }
+
+/* --- 3. İki ilçe yan yana --- */
+
+.iki-yer { list-style: none; display: grid; gap: 1rem; margin: 1.5rem 0 0; padding: 0; }
+.iki-yer__oge { padding: 1rem; border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--beyaz); }
+.iki-yer .ksahne { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--krem); }
+.iki-yer h3 { margin: 0.9rem 0 0.2rem; }
+.iki-yer p { margin: 0; }
+.iki-yer__m2 { font: 600 2rem/1.1 var(--baslik); color: var(--cinar); }
+@media (min-width: 40rem) { .iki-yer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+
 /* --- 5. İnsanlar: beş karakter --- */
 
 .karakterler {

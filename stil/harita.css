@@ -410,3 +410,7 @@
   .hrt__grup, .hrt .hrt__etiket--mahalle, .hrt .hrt__ilce, .geliyor .kisi { animation: none; }
 }
 .serit__uc span:last-child { text-align: right; }
+
+/* Yer yetmeyen yerlerde hikâye daveti */
+.davet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem; padding: 1.25rem; border: 2px solid var(--cinar); border-radius: var(--kose); background: var(--beyaz); }
+.davet p { flex: 1 1 18rem; margin: 0; max-width: 38rem; }

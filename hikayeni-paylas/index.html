@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hikâyeni paylaş · Yerin Var</title>
-  <meta name="description" content="Mahallendeki yeşil alanı ve molanı anlat. Form isim istemez.">
+  <meta name="description" content="Mahallende dinlenecek, oynayacak yer yoksa ya da yetmiyorsa anlat; varsa orayı anlat. Form isim istemez.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="Yerin Var">
   <meta property="og:title" content="Hikâyeni paylaş · Yerin Var">
-  <meta property="og:description" content="Mahallendeki yeşil alanı ve molanı anlat. Form isim istemez.">
+  <meta property="og:description" content="Mahallende dinlenecek, oynayacak yer yoksa ya da yetmiyorsa anlat; varsa orayı anlat. Form isim istemez.">
   <link rel="canonical" href="https://bekirkap.github.io/yerin-var/hikayeni-paylas/">
   <meta property="og:url" content="https://bekirkap.github.io/yerin-var/hikayeni-paylas/">
   <meta name="theme-color" content="#F7F3EA">
@@ -50,7 +50,7 @@
 <section class="bant bant--acilis" aria-labelledby="hikaye-baslik">
   <div class="kap">
     <h1 id="hikaye-baslik">Hikâyeni paylaş</h1>
-    <p class="giris">Mahallendeki yeşil alanı ve molanı anlat. Adını sormuyoruz.</p>
+    <p class="giris">Mahallende dinlenecek, oynayacak bir yer var mı? Yoksa ya da yetmiyorsa bunun gününü nasıl etkilediğini anlat. Varsa orayı anlat. Adını sormuyoruz.</p>
 
     <div data-hikaye-alani>
       <p class="uyari" data-deneme-uyarisi hidden>Deneme: form henüz bağlanmadı; yazdıkların hiçbir yere gönderilmiyor.</p>
@@ -97,14 +97,22 @@
 
         <div class="form__alan">
           <label for="hikaye-deneyim">Hikâyen</label>
-          <p class="form__ipucu" id="hikaye-ipucu">Nerede mola veriyorsun, mahallende yeşil alan sana yetiyor mu? Adını, adresini ya da seni tanıtacak bir bilgi yazma.</p>
+          <div class="form__ipucu" id="hikaye-ipucu">
+            <p>Sana uyan sorudan başla:</p>
+            <ul>
+              <li><b>Yakınında yeşil alan yoksa:</b> Dinlenmek ya da oynamak için nereye gidiyorsun? Neyden vazgeçiyorsun?</li>
+              <li><b>Varsa ama zorsa:</b> Uzak mı, kalabalık mı, yolu merdivenli mi? Gölgesi, oturacak yeri var mı?</li>
+              <li><b>Sevdiğin bir yer varsa:</b> Orası gününü nasıl değiştiriyor?</li>
+            </ul>
+            <p>Adını, adresini ya da seni tanıtacak bir bilgi yazma.</p>
+          </div>
           <textarea id="hikaye-deneyim" name="deneyim" maxlength="1500" required aria-describedby="hikaye-ipucu hikaye-sayac"></textarea>
           <p class="form__sayac" id="hikaye-sayac" data-sayac>0 / 1.500</p>
         </div>
 
         <div class="form__alan">
-          <label for="hikaye-foto">Mola yerinin fotoğrafı</label>
-          <p class="form__ipucu" id="foto-ipucu">Zorunlu değil. Yeri göster, insanları değil: yüz, plaka ya da ev numarası görünmesin.</p>
+          <label for="hikaye-foto">Anlattığın yerin fotoğrafı</label>
+          <p class="form__ipucu" id="foto-ipucu">Zorunlu değil. Park olması gerekmez: oturduğun basamak, oynadığın sokak da olur. Yeri göster, insanları değil: yüz, plaka ya da ev numarası görünmesin.</p>
           <input id="hikaye-foto" class="dosya" name="foto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="foto-ipucu">
           <p class="form-hata" role="alert" data-foto-hata hidden></p>
           <div class="foto-onizleme" data-foto-onizleme hidden>
@@ -157,7 +165,7 @@
     <div class="kap alt__ic">
       <div class="alt__kimlik">
         <p class="alt__ad">Yerin Var</p>
-        <p class="alt__aciklama">İzmir'de ücretsiz kamusal yeşil alana erişim ve dinlenme hakkı üzerine bir farkındalık kampanyası.</p>
+        <p class="alt__aciklama">İzmir'de ücretsiz kamusal yeşil alana erişim, dinlenme ve oyun hakkı üzerine bir farkındalık kampanyası.</p>
         <p class="alt__etiket">#YerinVar</p>
       </div>
       <nav class="alt__menu" aria-label="Alt menü">
@@ -169,6 +177,13 @@
           <li><a href="../erisilebilirlik/">Erişilebilirlik</a></li>
         </ul>
       </nav>
+      <section class="alt__kurumlar" aria-label="Projeyi yürüten kurumlar">
+        <p>Bu projeyi birlikte yürütüyoruz:</p>
+        <ul class="kurumlar">
+          <li><a href="https://www.yasar.edu.tr/" rel="noopener"><b>Yaşar Üniversitesi</b></a></li>
+          <li><a href="https://www.izmirkentkonseyi.org.tr/" rel="noopener"><img src="../gorsel/kurumlar/izmir-kent-konseyi.png" alt="İzmir Kent Konseyi"></a></li>
+        </ul>
+      </section>
       
     </div>
   </footer>

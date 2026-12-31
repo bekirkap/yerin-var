@@ -124,3 +124,7 @@
   .yasanan__soru.kart { padding: 1.25rem; }
   .cubuk { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 2.75rem; }
 }
+
+/* Hikâye kutusunun üstündeki soru listesi */
+.form__ipucu ul { margin: 0.4rem 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.form__ipucu p { margin: 0; }
