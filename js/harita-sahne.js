@@ -83,7 +83,7 @@ export function kisiSahnesi({ kisi, m2, yer }) {
   const anlat = `${yer}: ${m2 ? 'yerde yeşil bir kare' : 'yerde yeşil alan yok, zemin gri'}. ${kisi.ad} ${sigar ? `karenin içinde; ${kisi.is} için yer var.` : `ayakta ya da durduğu yerde bekliyor; ${kisi.is} için yer yetmiyor.`}`;
   return `<svg class="ksahne" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 256" role="img" aria-label="${anlat}">
     <clipPath id="${no}"><rect y="132" width="320" height="124"/></clipPath>
-    ${BLOKLAR}
+    <g class="ksahne__sehir">${BLOKLAR}</g>
     <rect y="132" width="320" height="124" fill="${GRI}"/>
     <g clip-path="url(#${no})">${m2 ? `<path class="ksahne__yesil" fill="${YESIL}" d="${kare(Math.sqrt(m2))}"/>` : ''}</g>
     ${bol ? yerlestir(agac(), 52, 158, 0.36) + yerlestir(agac(), 272, 162, 0.4) : ''}

@@ -227,11 +227,15 @@
 .ayrinti[data-zemin='park'] { background: #EAF3E3; }
 .ayrinti[data-zemin='karisik'] { background: #ECEADF; }
 .ayrinti[data-zemin='beton'] { background: #E0DED8; }
-/* Grafikli bölümler yarı saydam açık bir zeminde: çubukların yeşili ve grisi arka planla karışmasın. */
-.ayrinti:not([data-zemin='']) .ayr-bolum + .ayr-bolum { margin: 2.5rem -0.75rem 0; padding: 1.75rem 0.75rem; border-top: 0; border-radius: 1rem; background: rgb(250 248 242 / 0.84); }
-@media (min-width: 60rem) {
-  .ayrinti:not([data-zemin='']) .ayr-bolum + .ayr-bolum { margin: 3.5rem -2rem 0; padding: 2.25rem 2rem; }
-}
+/* Grafikli bölümler kutu değil (31 Aralık 2026): hepsi sayfa boyunca süren tek, açık bir zeminde durur.
+   Arkadaki park ya da beton hafifçe görünür; çubukların yeşili ve grisi zeminle karışmaz. */
+.ayrinti { overflow-x: clip; }
+.ayrinti:not([data-zemin='']) .ayr-bolum + .ayr-bolum { position: relative; margin: 0; padding: 0 0 4rem; border-top: 0; }
+.ayrinti:not([data-zemin='']) .ayr-bolum + .ayr-bolum::before { content: ''; position: absolute; inset: 0 -100vw; z-index: -1; background: rgb(250 248 242 / 0.88); }
+.ayrinti:not([data-zemin='']) .ayr-bolum:first-child { padding-bottom: 3rem; }
+.ayrinti:not([data-zemin='']) .ayr-bolum:first-child + .ayr-bolum { padding-top: 6rem; }
+.ayrinti:not([data-zemin='']) .ayr-bolum:first-child + .ayr-bolum::before { background: linear-gradient(rgb(250 248 242 / 0), rgb(250 248 242 / 0.88) 6rem); }
+.ayrinti:not([data-zemin='']) { padding-bottom: 0; }
 .ayr-zemin { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .ayr-zemin__sahne { position: sticky; top: 0; height: 100vh; height: 100lvh; max-height: 100%; }
 .ayr-zemin svg { display: block; width: 100%; height: 100%; }
@@ -249,54 +253,66 @@
 .atiflar { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0 0 1rem; padding: 0; }
 .atiflar .atif { display: inline-flex; align-items: center; gap: 0.3em; min-height: var(--dokunma); font-size: 1rem; }
 
-/* Kimin gözünden: seçim kartları */
-.kisi-kartlari { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 1.75rem 0 1.5rem; }
+/* Kimin gözünden: kişiler kutusuz, yan yana. Seçilenin adı koyu zeminde yazar. */
+.kisi-kartlari { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 0; margin: 1.75rem 0 1.5rem; }
 .kisi-kart {
+  flex: 0 0 33.33%;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  border: 2px solid var(--cizgi);
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.25rem;
+  border: 0;
   border-radius: var(--kose);
-  background: var(--beyaz);
+  background: none;
   color: var(--murekkep);
   font: inherit;
   font-size: 0.9375rem;
   line-height: 1.3;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
 }
-.kisi-kart:hover { border-color: var(--golge); }
-.kisi-kart[aria-pressed='true'] { border-color: var(--cinar); background: var(--kum); }
-.kisi-kart svg { flex: none; width: 3.5rem; height: 3.75rem; }
-.kisi-kart__agac { padding: 0.35rem; fill: none; stroke: var(--cinar); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.kisi-kart b, .kisi-kart em { display: block; }
-.kisi-kart em { margin-top: 0.3rem; font-style: normal; font-weight: 700; color: #2C6B45; }
+.kisi-kart svg { flex: none; width: 5rem; height: 5.4rem; transition: transform 0.2s ease; }
+.kisi-kart:hover svg, .kisi-kart[aria-pressed='true'] svg { transform: scale(1.1); transform-origin: 50% 100%; }
+.kisi-kart b { display: table; margin: 0 auto 0.15rem; padding: 0.2rem 0.5rem; border-radius: 1rem; }
+.kisi-kart:hover b { background: rgb(255 255 255 / 0.6); }
+.kisi-kart[aria-pressed='true'] b { background: var(--cinar); color: var(--beyaz); }
+.kisi-kart em { display: block; margin-top: 0.1rem; font-style: normal; font-weight: 700; color: var(--cinar); }
 .kisi-kart em.yok { color: var(--murekkep); }
 .kisi-kart em.yok::before { content: '– '; }
 
-/* Üç yer, aynı ölçekte */
-.uclu { list-style: none; display: grid; gap: 1rem; margin: 1.25rem 0 0; padding: 0; }
-.uclu__oge { display: grid; align-content: start; padding: 0.9rem; border: 2px solid var(--cizgi); border-radius: var(--kose); background: var(--beyaz); line-height: 1.35; }
-.uclu__oge--ben { border-color: var(--cinar); }
+/* Üç yer, aynı ölçekte: kutu yok, üç çizim tek bir sokak olur. */
+.uclu { list-style: none; display: grid; gap: 1.5rem; margin: 1.25rem 0 0; padding: 0; }
+.uclu__oge { display: grid; align-content: start; line-height: 1.35; }
 .uclu__uc { font-size: 0.875rem; }
 .uclu__oge b { font-size: 1.125rem; }
-.uclu .ksahne, .uclu .golge { display: block; width: 100%; height: auto; aspect-ratio: 320 / 256; margin: 0.6rem 0 0.75rem; border-radius: 8px; background: var(--krem); }
+.uclu__oge--ben b { justify-self: start; border-bottom: 3px solid var(--cinar); }
+.uclu .ksahne, .uclu .golge { display: block; width: 100%; height: auto; aspect-ratio: 320 / 256; }
+/* Şehir zaten bölümün arkasında; çizimin kendi binaları onunla karışmasın. */
+.ayrinti:not([data-zemin='']) .ksahne__sehir { display: none; }
 .uclu__m2 { font: 600 2rem/1.1 var(--baslik); color: var(--cinar); }
 .yeter { justify-self: start; margin-top: 0.4rem; padding: 0.25rem 0.75rem; border: 2px solid var(--cinar); border-radius: 999px; background: var(--cinar); color: var(--beyaz); font-size: 0.9375rem; font-weight: 700; }
 .yeter--yok { background: none; color: var(--murekkep); border: 2px dashed var(--murekkep); }
 
 /* Telefonda çizim solda, yazı sağda: üç yer tek ekranda karşılaştırılır. */
-@media (max-width: 55.99rem) {
-  .kisi-kart:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
-  .uclu { gap: 0.6rem; }
-  .uclu__oge { grid-template-columns: 52% 1fr; column-gap: 0.85rem; padding: 0.6rem; }
-  .uclu .ksahne, .uclu .golge { grid-column: 1; grid-row: 1 / 6; margin: 0; }
+@media (max-width: 39.99rem) {
+  .kisi-kart em { font-size: 0.8125rem; }
+  .uclu__oge { grid-template-columns: 54% 1fr; column-gap: 0.85rem; }
+  .uclu .ksahne, .uclu .golge { grid-column: 1; grid-row: 1 / 6; border-radius: 0 0 1rem 1rem; }
   .uclu__oge > span, .uclu__oge > b { grid-column: 2; }
   .uclu__oge b { font-size: 1.0625rem; }
   .uclu__m2 { margin-top: 0.3rem; font-size: 1.625rem; }
   .yeter { padding: 0.2rem 0.6rem; font-size: 0.875rem; }
+}
+@media (min-width: 40rem) {
+  .kisi-kart { flex-basis: 20%; }
+  .kisi-kart svg { width: 6.5rem; height: 7rem; }
+  .uclu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .uclu__oge { justify-items: center; text-align: center; }
+  .uclu__oge--ben b, .yeter { justify-self: center; }
+  .uclu .ksahne, .uclu .golge { order: -1; width: calc(100% + 2px); max-width: none; margin-bottom: 0.9rem; }
+  .uclu__oge:first-child > svg { border-bottom-left-radius: 1.75rem; }
+  .uclu__oge:last-child > svg { border-bottom-right-radius: 1.75rem; }
 }
 
 /* Mahallenin şehirdeki yeri */
@@ -388,8 +404,6 @@
   .hrt-panel__alt { margin-inline: -1.25rem; padding-inline: 1.25rem; }
 
   .ayrinti { padding-block: 4rem 6rem; }
-  .kisi-kartlari { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .uclu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .yuzler { grid-template-columns: 1fr 1fr; }
   .makas li { font-size: 1rem; }
   .makas ol { gap: 1rem; }
@@ -412,5 +426,5 @@
 .serit__uc span:last-child { text-align: right; }
 
 /* Yer yetmeyen yerlerde hikâye daveti */
-.davet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem; padding: 1.25rem; border: 2px solid var(--cinar); border-radius: var(--kose); background: var(--beyaz); }
-.davet p { flex: 1 1 18rem; margin: 0; max-width: 38rem; }
+.davet { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2rem; }
+.davet p { flex: 0 1 34rem; margin: 0; max-width: 38rem; }

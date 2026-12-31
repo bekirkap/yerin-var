@@ -19,42 +19,42 @@
 
 .acilis__veri { max-width: 32rem; padding-left: 0.9rem; border-left: 4px solid var(--cinar); font-weight: 600; font-size: 1.125rem; }
 
-/* --- 3. İki ilçe yan yana --- */
+/* --- 3. İki ilçe: kutu yok (31 Aralık 2026). Dört çizim yan yana gelince tek bir sokak olur;
+   zemin ve binalar bir çizimden öbürüne sürer. Telefonda sokak iki sıraya bölünür. --- */
 
-.iki-yer { list-style: none; display: grid; gap: 1rem; margin: 1.5rem 0 0; padding: 0; }
-.iki-yer__oge { padding: 1rem; border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--beyaz); }
-.iki-yer .ksahne { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--krem); }
-.iki-yer h3 { margin: 0.9rem 0 0.2rem; }
+.iki-yer { list-style: none; display: grid; gap: 2.75rem; margin: 1.5rem 0 0; padding: 0; }
+.iki-yer__ust { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; margin-bottom: 0.75rem; }
+.iki-yer h3 { margin: 0; font-size: 1.5rem; }
 .iki-yer p { margin: 0; }
 .iki-yer__m2 { font: 600 2rem/1.1 var(--baslik); color: var(--cinar); }
-@media (min-width: 40rem) { .iki-yer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
-
-/* --- 5. İnsanlar: beş karakter --- */
-
-.karakterler {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+.iki-yer__kisiler { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; margin: 0; padding: 0; font-size: 0.9375rem; line-height: 1.35; text-align: center; }
+.iki-yer .ksahne { display: block; width: 100%; height: auto; }
+.iki-yer__kisiler li:nth-child(odd) .ksahne { border-bottom-left-radius: 1.25rem; }
+.iki-yer__kisiler li:nth-child(even) .ksahne { border-bottom-right-radius: 1.25rem; }
+.iki-yer__kisiler b, .iki-yer__kisiler span { display: block; padding-inline: 0.25rem; }
+.iki-yer__kisiler b { margin-top: 0.6rem; }
+@media (min-width: 48rem) {
+  .iki-yer__kisiler { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .iki-yer__kisiler li:nth-child(n) .ksahne { border-radius: 0; }
+  .iki-yer__kisiler li:first-child .ksahne { border-bottom-left-radius: 1.75rem; }
+  .iki-yer__kisiler li:last-child .ksahne { border-bottom-right-radius: 1.75rem; }
 }
-.karakter {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.75rem;
-  background: var(--beyaz);
-  border: 1px solid var(--cizgi);
-  border-radius: var(--kose);
-  font-size: 0.9375rem;
-  line-height: 1.35;
-}
-.karakter:last-child { grid-column: 1 / -1; }
-.karakter__cizim { display: flex; justify-content: center; margin-bottom: 0.4rem; }
-.karakter__cizim svg { display: block; height: 8rem; width: auto; }
-.karakter b { font-size: 1rem; }
-.karakter span { opacity: 0.8; }
+
+/* --- 5. Ağaç ve kalabalık: ağaçlar doğrudan parkta durur --- */
+
+.iki-yer + .kucuk-not { margin-top: 1.5rem; }
+.kademeler { gap: 1.5rem 0.5rem; }
+.kademe { padding: 0; background: none; border: 0; box-shadow: none; text-align: center; }
+.kademe__not:empty { display: none; }
+
+/* --- İnsanlar: beş karakter yan yana, kutusuz --- */
+
+.karakterler { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 1.5rem; }
+.karakter { flex: 0 0 33.33%; text-align: center; line-height: 1.35; }
+.karakter__cizim { display: flex; justify-content: center; margin-bottom: 0.5rem; }
+.karakter__cizim svg { display: block; width: 100%; max-width: 10.5rem; height: auto; }
+.karakter b { display: block; padding-inline: 0.25rem; font-size: 1rem; }
+.karakterler + .dugme { margin-top: 1.75rem; }
 
 /* --- 6. Mola --- */
 
@@ -77,8 +77,7 @@
 /* --- Geniş ekran --- */
 
 @media (min-width: 56rem) {
-  .karakterler { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
-  .karakter:last-child { grid-column: auto; }
+  .karakter { flex-basis: 20%; }
 
   .mola__cember { width: 14rem; }
 }

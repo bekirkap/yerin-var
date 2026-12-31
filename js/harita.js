@@ -9,6 +9,7 @@ import { zeminDurumu, zeminSahnesi } from './harita-zemin.js';
 import { agacBasinaKisi, kisiYazi, renk, PARKSIZ, golgeSahnesi, AGAC_M2, EN_COK_CIZILEN } from './harita-cizim.js';
 import { KISILER, yeter, kisiSahnesi, kisiSimgesi, yuzKisi } from './harita-sahne.js';
 import { veriyiYukle, sayi, kacis } from './ilce.js';
+import { agac } from './parcalar.js';
 
 const VERI = new URL('../veri/harita/', import.meta.url);
 const bul = (ad) => document.querySelector(`[data-${ad}]`);
@@ -40,7 +41,7 @@ let ozet;
 let cevre = null;
 let dagilim; // yeşil alanın on eşit nüfus grubuna yüzde dağılımı; kur.mjs üretir
 let siralama; // { mahalleler: [{ad, ilce, m2, kb}] (çoktan aza), yardim: [1.000 kişide kayıt, beş grup] }
-let bakan = 'cocuk'; // ayrıntıda seçili kişi; yer değişince de aynı kalır
+let bakan = 'hep'; // ilk açılışta "Hep birlikte"; ayrıntıda seçili kişi; yer değişince de aynı kalır
 const ilceVerisi = new Map();
 let secim = { ilce: null, mahalle: null };
 let mahalleTabani = 1; // en sondaki (parkı bulunamayan) mahallelerin sırası
@@ -430,8 +431,8 @@ function ucSahne(yer) {
 function kisiKartlari(yer) {
   const kart = (id, simge, ad, is, sonuc, yok) =>
     `<button type="button" class="kisi-kart" data-bakan="${id}" aria-pressed="${id === bakan}">${simge}<span><b>${ad}</b>${is}<em class="${yok ? 'yok' : ''}">${sonuc}</em></span></button>`;
-  const agacSimgesi = '<svg viewBox="0 0 24 24" class="kisi-kart__agac" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M9 21h6M12 12l2-2"/></svg>';
-  return `<div class="kisi-kartlari" role="group" aria-label="Kimin gözünden bakalım?">${KISILER.map((k) => kart(k.id, kisiSimgesi(k), k.ad, k.is, yeter(k, yer.kb) ? 'yer yetiyor' : 'yer yetmiyor', !yeter(k, yer.kb))).join('')}${kart('hep', agacSimgesi, 'Hep birlikte', 'bir ağacı paylaşmak', kisiYazi(yer.kb), !yer.kb)}</div>`;
+  const agacSimgesi = `<svg viewBox="-162 -340 324 350" aria-hidden="true">${agac()}</svg>`;
+  return `<div class="kisi-kartlari" role="group" aria-label="Kimin gözünden bakalım?">${kart('hep', agacSimgesi, 'Hep birlikte', 'bir ağacı paylaşmak', kisiYazi(yer.kb), !yer.kb)}${KISILER.map((k) => kart(k.id, kisiSimgesi(k), k.ad, k.is, yeter(k, yer.kb) ? 'yer yetiyor' : 'yer yetmiyor', !yeter(k, yer.kb))).join('')}</div>`;
 }
 
 function kisiMetni() {
