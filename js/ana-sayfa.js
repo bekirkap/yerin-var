@@ -1,4 +1,6 @@
 // Ana sayfa: bir dakikalık mola sayacı (6. bölüm), bölümlerin belirmesi.
+import './arka-plan.js';
+
 molaSayaci();
 belirme();
 

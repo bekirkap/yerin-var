@@ -3,6 +3,7 @@
 import { veriyiYukle } from './ilce.js';
 import { formAyarlari } from './anket.js';
 import { hikayeSatiri } from './hikaye-satiri.js';
+import './arka-plan.js';
 
 const bolum = document.querySelector('[data-hikayeler]');
 if (bolum) kur();

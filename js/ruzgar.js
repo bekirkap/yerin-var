@@ -167,8 +167,9 @@ function dugmeyiKur() {
   }
 }
 
-// Yaprak uçmayan ama çizimleri rüzgârda salınan sayfalar data-ruzgar-dugme taşır (Harita).
-if (bolumler.length || document.querySelector('[data-ruzgar-dugme]')) {
+// Yaprak uçmayan ama çizimleri rüzgârda salınan sayfalar data-ruzgar-dugme taşır (Harita);
+// arka planı kayan sayfalar data-arka (ana sayfa, Hikâyeler).
+if (bolumler.length || document.querySelector('[data-ruzgar-dugme], [data-arka]')) {
   dugmeyiKur();
   uygula();
   azalt.addEventListener('change', uygula);

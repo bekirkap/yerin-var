@@ -1,0 +1,35 @@
+/* Sayfanın arkasında duran çizim: ana sayfada kayan park, Hikâyeler'de yaprak gölgesi,
+   Hikâyeni paylaş'ta bank ve konuşma balonları, Mola rehberi'nde yukarıdan görünen çimen.
+   Çizimler js/arka-cizim.js, kaydırma js/arka-plan.js içinde. */
+
+.arka { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; }
+.arka__ic { will-change: transform; }
+.arka svg { display: block; width: 100%; max-width: none; }
+.arka .arka__genis { display: none; }
+
+.arka--park svg, .arka--cimen svg { height: max(230vh, 143vw); }
+.arka--golge { color: var(--cinar); }
+.arka--golge svg { height: max(150vh, 94vw); opacity: 0.13; filter: blur(3px); }
+
+/* Çizim bölümlerin arkasından görünsün; koyu yeşil bant kapalı kalır. */
+.arka ~ .bant--kum { background: none; }
+/* Küçük yazı ağaçların üstüne gelince de okunsun: karşıtlık 4,5:1'in altına düşmesin. */
+.arka ~ .bant :is(.kucuk-not, .form__ipucu, .form__sayac) { opacity: 1; }
+
+@media (min-width: 48rem) {
+  .arka .arka__genis { display: block; }
+  .arka .arka__dar { display: none; }
+  .arka--golge svg { filter: blur(6px); }
+}
+
+/* Hikâyeni paylaş: bank ekranın dibinde durur, balonlar arkasından yükselir.
+   Geniş çizim ancak formun sağında yer varsa çıkar. */
+.arka--sohbet .arka__ic svg { height: max(150vh, 104vw); }
+.arka--sohbet .arka__duran { position: absolute; inset: 0; }
+.arka--sohbet .arka__duran svg { height: 100%; }
+@media (max-width: 67.99rem) {
+  .arka--sohbet .arka__genis { display: none; }
+  .arka--sohbet .arka__dar { display: block; }
+}
+
+@media print { .arka { display: none; } }

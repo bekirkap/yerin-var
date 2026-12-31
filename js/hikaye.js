@@ -4,6 +4,7 @@
 import { formAyarlari } from './anket.js';
 import { veriyiYukle, kacis } from './ilce.js';
 import { hikayeSatiri } from './hikaye-satiri.js';
+import './arka-plan.js';
 
 const EN_UZUN_KENAR = 1600;
 const EN_BUYUK_DOSYA = 20 * 1024 * 1024;
@@ -67,7 +68,7 @@ function kur() {
     document.querySelector('[data-kod]').textContent = kod;
     document.querySelector('[data-tesekkur-deneme]').hidden = Boolean(adres);
     document.querySelector('[data-geri-cekme]').textContent = eposta
-      ? `Geri çekmek için kodu ${eposta} adresine yazman yeterli; adını sormayız.`
+      ? `Geri çekmek için kodu ${eposta} adresine yazman yeterli.`
       : 'Geri çekmek için yazacağın adres yakında burada olacak.';
     if (hikaye.yayinIzni === 'İsimsiz yayımlanabilir') {
       document.querySelector('[data-onizleme-alani]').hidden = false;
