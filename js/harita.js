@@ -472,8 +472,7 @@ function panelIlce(i) {
     <p class="hrt-sira"><b>${i.sira}. sırada</b> <span>11 merkez ilçe içinde</span></p>
     ${siraSeridi(i.id)}
     <dl class="hrt-bilgi">
-      <div class="hrt-bilgi__olcu"><dt>Kişi başına yeşil alan</dt><dd>${m2Yazi(i.kb)}</dd>
-        <dd class="hrt-olcu">Karşılaştırma: imar planlarında en az 10&nbsp;m². ${atif('olcu', 'Ne anlatıyor?')}</dd></div>
+      ${satir('Kişi başına yeşil alan', m2Yazi(i.kb))}
       ${anaSatiri(i)}
       ${satir(i.dis ? 'Nüfus (taradığımız yerler)' : 'Nüfus', yuvarla(i.nufus))}
       ${satir('Taradığımız mahalle', i.dis ? `${i.mahalle} mahallede ${i.taranan}` : `${i.taranan}, hepsi`)}
